@@ -70,7 +70,7 @@ function renderProjects() {
     return `
       <button class="project-card" type="button" data-project="${escapeHtml(project.id)}" aria-label="Abrir proyecto ${escapeHtml(project.title)}">
         <span class="project-image-wrap">
-          <img class="project-image" src="${escapeHtml(project.image)}" alt="${escapeHtml(project.imageAlt)}" loading="lazy" decoding="async">
+          <img class="project-image" src="${escapeHtml(project.image_external_url || project.image)}" alt="${escapeHtml(project.imageAlt)}" loading="lazy" decoding="async">
           <span class="project-image-label">${escapeHtml(project.kind)}</span>
           <span class="project-number">0${index + 1} / ${String(projects.length).padStart(2, "0")}</span>
         </span>
@@ -116,7 +116,7 @@ function getSafeMediaUrl(value) {
 }
 
 function getEmbedUrl(item) {
-  const raw = getSafeMediaUrl(item.url || item.embedUrl);
+  const raw = getSafeMediaUrl(item.url || item.external_url || item.embedUrl);
   if (!raw) return null;
 
   try {
@@ -162,7 +162,7 @@ function renderProjectMedia(project) {
   const rendered = items.map((item) => {
     const title = escapeHtml(item.title || item.caption || "Material del proyecto");
     const caption = item.caption ? `<figcaption>${escapeHtml(item.caption)}</figcaption>` : "";
-    const url = getSafeMediaUrl(item.url);
+    const url = getSafeMediaUrl(item.url || item.external_url);
 
     if (item.type === "embed" || item.type === "youtube" || item.type === "vimeo" || item.type === "soundcloud") {
       const embedUrl = getEmbedUrl(item);
