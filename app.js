@@ -107,27 +107,141 @@ function setFilter(filter, shouldScroll) {
   }
 }
 
+function getSafeMediaUrl(value) {
+  if (typeof value !== "string" || !value.trim()) return null;
+  const url = value.trim();
+  if (/^https:\/\//i.test(url)) return url;
+  if (/^(?!\/\/)[a-z0-9_./-]+(?:\?[a-z0-9_=&%-]*)?(?:#[a-z0-9_-]*)?$/i.test(url)) return url;
+  return null;
+}
+
+function getEmbedUrl(item) {
+  const raw = getSafeMediaUrl(item.url || item.embedUrl);
+  if (!raw) return null;
+
+  try {
+    const parsed = new URL(raw, window.location.href);
+    const host = parsed.hostname.toLowerCase();
+
+    if (item.type === "youtube") {
+      let videoId = "";
+      if (host === "youtu.be") videoId = parsed.pathname.slice(1);
+      else if (host.endsWith("youtube.com")) videoId = parsed.searchParams.get("v") || parsed.pathname.split("/").filter(Boolean).pop() || "";
+      else if (host === "www.youtube-nocookie.com" || host === "youtube-nocookie.com") return raw;
+      return /^[a-zA-Z0-9_-]{6,20}$/.test(videoId) ? `https://www.youtube-nocookie.com/embed/${videoId}` : null;
+    }
+
+    if (item.type === "vimeo") {
+      if (host === "player.vimeo.com") return raw;
+      if (host === "vimeo.com" || host === "www.vimeo.com") {
+        const videoId = parsed.pathname.split("/").filter(Boolean).pop() || "";
+        return /^\d+$/.test(videoId) ? `https://player.vimeo.com/video/${videoId}` : null;
+      }
+      return null;
+    }
+
+    if (item.type === "soundcloud") {
+      if (host === "w.soundcloud.com") return raw;
+      return null;
+    }
+
+    const allowedHosts = [
+      "www.youtube.com", "youtube.com", "www.youtube-nocookie.com", "youtube-nocookie.com",
+      "player.vimeo.com", "w.soundcloud.com", "open.spotify.com"
+    ];
+    return allowedHosts.includes(host) ? raw : null;
+  } catch {
+    return null;
+  }
+}
+
+function renderProjectMedia(project) {
+  const items = Array.isArray(project.media) ? project.media : [];
+  if (!items.length) return "";
+
+  const rendered = items.map((item) => {
+    const title = escapeHtml(item.title || item.caption || "Material del proyecto");
+    const caption = item.caption ? `<figcaption>${escapeHtml(item.caption)}</figcaption>` : "";
+    const url = getSafeMediaUrl(item.url);
+
+    if (item.type === "embed" || item.type === "youtube" || item.type === "vimeo" || item.type === "soundcloud") {
+      const embedUrl = getEmbedUrl(item);
+      if (!embedUrl) return "";
+      return `<figure class="dialog-media-item dialog-embed">
+        <iframe src="${escapeHtml(embedUrl)}" title="${title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        ${caption}
+      </figure>`;
+    }
+
+    if (!url) return "";
+
+    if (item.type === "video") {
+      const poster = getSafeMediaUrl(item.poster);
+      return `<figure class="dialog-media-item">
+        <video controls playsinline preload="metadata" ${poster ? `poster="${escapeHtml(poster)}"` : ""}>
+          <source src="${escapeHtml(url)}">
+          Tu navegador no puede reproducir este video.
+        </video>
+        ${caption}
+      </figure>`;
+    }
+
+    if (item.type === "audio") {
+      return `<figure class="dialog-media-item dialog-audio">
+        <div class="dialog-audio-title">${title}</div>
+        <audio controls preload="none" src="${escapeHtml(url)}">Tu navegador no puede reproducir este audio.</audio>
+        ${caption}
+      </figure>`;
+    }
+
+    if (item.type === "file") {
+      return `<div class="dialog-file">
+        <span class="dialog-file-label">ARCHIVO / ${escapeHtml(item.format || "DOCUMENTO")}</span>
+        <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${title} <span aria-hidden="true">↗</span></a>
+        ${caption}
+      </div>`;
+    }
+
+    if (item.type === "image") {
+      return `<figure class="dialog-media-item">
+        <img src="${escapeHtml(url)}" alt="${escapeHtml(item.alt || item.caption || title)}" loading="lazy" decoding="async">
+        ${caption}
+      </figure>`;
+    }
+
+    return "";
+  }).filter(Boolean).join("");
+
+  return rendered ? `<section class="dialog-media-section" aria-label="Material multimedia">
+    <h3 class="dialog-media-heading">Material del proyecto</h3>
+    <div class="dialog-media-grid">${rendered}</div>
+  </section>` : "";
+}
+
 function openProject(projectId) {
   const project = portfolioData.projects.find((item) => item.id === projectId);
   if (!project) return;
 
   const disciplineNames = project.disciplines.map((id) => getDiscipline(id)?.title).filter(Boolean);
-  const links = (project.links || []).map((link) => `
-    <li><a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)} ↗</a></li>
-  `).join("");
+  const links = (project.links || []).map((link) => {
+    const url = getSafeMediaUrl(link.url);
+    if (!url) return "";
+    return `<li><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)} ↗</a></li>`;
+  }).filter(Boolean).join("");
 
   dialogContent.innerHTML = `
     <img class="dialog-hero" src="${escapeHtml(project.image)}" alt="${escapeHtml(project.imageAlt)}">
     <p class="dialog-eyebrow">${escapeHtml(project.kind)} · ${escapeHtml(disciplineNames.join(" / "))}</p>
     <h2 class="dialog-title" id="dialog-title">${escapeHtml(project.title)}</h2>
     <p class="dialog-description">${escapeHtml(project.description)}</p>
+    ${renderProjectMedia(project)}
     <div class="dialog-details">
       <div>
         <h3>Mi participación</h3>
         <ul class="dialog-role-list">${project.roles.map((role) => `<li>${escapeHtml(role)}</li>`).join("")}</ul>
       </div>
       <div>
-        <h3>Material / enlaces</h3>
+        <h3>Enlaces y material externo</h3>
         ${links ? `<ul class="dialog-link-list">${links}</ul>` : '<p class="dialog-description">No hay enlaces externos disponibles para este proyecto.</p>'}
       </div>
     </div>
@@ -136,7 +250,6 @@ function openProject(projectId) {
   else dialog.setAttribute("open", "");
   document.body.classList.add("dialog-open");
 }
-
 function closeProject() {
   if (typeof dialog.close === "function" && dialog.open) dialog.close();
   else dialog.removeAttribute("open");
