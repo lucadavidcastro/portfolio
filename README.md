@@ -104,6 +104,44 @@ La portada del proyecto acepta una URL local o HTTPS. El material multimedia apa
 
 **Seguridad:** no publiques un formulario de subida anónima en la web. GitHub Pages no tiene servidor propio para autenticar subidas. Los widgets de subida sin firma pueden ser utilizados por terceros si conocen su configuración. Para cargar desde un panel privado hace falta autenticación y un endpoint seguro de firma.
 
+## Panel de administración
+
+El sitio incluye un panel Decap CMS en:
+
+`https://lucadavidcastro.github.io/portfolio/admin/`
+
+Desde el panel se podrán editar las disciplinas y proyectos, subir portadas y adjuntar imágenes, videos livianos, audios y documentos. Los archivos cargados mediante el widget estándar de Decap se guardan dentro de `media/uploads/` del repositorio y se publican con GitHub Pages.
+
+### Activación única del acceso privado
+
+Esta parte requiere una autorización de cuenta que debe completar el propietario:
+
+1. Entra en [Decap Turbo](https://decapcms.org/turbo/) e inicia sesión con GitHub.
+2. Crea una organización gratuita y conecta la cuenta de GitHub.
+3. Crea un sitio nuevo asociado al repositorio `lucadavidcastro/portfolio`, rama `main`.
+4. Registra como URL del panel `https://lucadavidcastro.github.io/portfolio/admin/`.
+5. Usa `admin/config.yml` como ruta de configuración.
+6. Copia el Site ID que muestra Decap Turbo y reemplaza en `admin/config.yml` el texto `REEMPLAZAR_CON_EL_ID_DEL_SITIO_DE_DECAP_TURBO`.
+7. Guarda ese cambio en GitHub. Cuando se publique, el acceso privado quedará operativo.
+
+Decap Turbo necesita que la persona tenga acceso explícito al sitio. Tener una cuenta de Decap Turbo por sí sola no concede acceso al repositorio.
+
+### Qué archivos conviene subir aquí
+
+Usa el panel para imágenes optimizadas, miniaturas, PDFs y clips pequeños. GitHub Pages limita el sitio publicado a 1 GB y tiene un límite de transferencia recomendado de 100 GB mensuales. No subas masters, crudos de cámara ni videos largos al repositorio.
+
+Para videos largos, material de alta calidad o audio pesado, aloja el archivo en Cloudinary, Vimeo, YouTube u otro servicio y pega su URL HTTPS en el campo **URL externa** del material multimedia. La página puede mostrar esos recursos dentro de la ficha del proyecto.
+
+### Cómo publicar un proyecto
+
+1. Entra al panel y abre **Portfolio → Disciplinas y proyectos**.
+2. En **Proyectos**, agrega una entrada.
+3. Completa nombre, descripción, portada, disciplinas y participación.
+4. En **Material multimedia**, agrega tantos archivos o enlaces como necesites.
+5. Guarda/publica. Decap escribirá los cambios en GitHub y GitHub Pages desplegará el sitio.
+
+El panel usa una lista de proyectos dentro de `projects.json`; cada proyecto tiene un identificador único y puede vincularse a varias disciplinas sin duplicarse.
+
 ## Cómo agregar una disciplina
 
 Agrega un objeto en el array `disciplines` con un `id` único, un título y una descripción. Usa ese mismo `id` dentro de los proyectos relacionados.
