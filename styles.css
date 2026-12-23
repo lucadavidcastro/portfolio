@@ -392,3 +392,37 @@ h1 em, h2 em { color: var(--acid); font-style: normal; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .hero-film video { display: none; }
 }
+
+
+/* Project media library */
+.dialog-media-section { margin: 38px 0 32px; }
+.dialog-media-heading {
+  margin: 0 0 18px; color: var(--muted-dark);
+  font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase;
+}
+.dialog-media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.dialog-media-item { min-width: 0; margin: 0; }
+.dialog-media-item img, .dialog-media-item video {
+  width: 100%; max-height: 480px; aspect-ratio: 16 / 10;
+  object-fit: contain; background: #090908;
+}
+.dialog-media-item figcaption, .dialog-file figcaption {
+  margin-top: 8px; color: var(--muted); font-size: 11px; line-height: 1.6;
+}
+.dialog-embed iframe {
+  display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #090908;
+}
+.dialog-audio { grid-column: 1 / -1; padding: 19px; background: var(--bg-elevated); }
+.dialog-audio-title { margin-bottom: 12px; font: 500 15px var(--display); }
+.dialog-audio audio { width: 100%; }
+.dialog-file {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 9px;
+  padding: 19px; border: 1px solid var(--line);
+}
+.dialog-file-label { color: var(--muted-dark); font: 9px var(--mono); letter-spacing: .12em; }
+.dialog-file a { color: var(--acid); font: 500 15px var(--display); }
+.dialog-file figcaption { color: var(--muted); font-size: 11px; }
+@media (max-width: 650px) {
+  .dialog-media-grid { grid-template-columns: 1fr; }
+  .dialog-audio { grid-column: auto; }
+}
