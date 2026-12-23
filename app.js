@@ -110,9 +110,17 @@ function setFilter(filter, shouldScroll) {
 function getSafeMediaUrl(value) {
   if (typeof value !== "string" || !value.trim()) return null;
   const url = value.trim();
-  if (/^https:\/\//i.test(url)) return url;
-  if (/^(?!\/\/)[a-z0-9_./-]+(?:\?[a-z0-9_=&%-]*)?(?:#[a-z0-9_-]*)?$/i.test(url)) return url;
-  return null;
+  if (url.startsWith("//")) return null;
+
+  try {
+    const parsed = new URL(url, window.location.href);
+    if (parsed.protocol !== "https:" && parsed.origin !== window.location.origin) return null;
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return null;
+    if (/^http:\/\//i.test(url)) return null;
+    return url;
+  } catch {
+    return null;
+  }
 }
 
 function getEmbedUrl(item) {
@@ -230,7 +238,7 @@ function openProject(projectId) {
   }).filter(Boolean).join("");
 
   dialogContent.innerHTML = `
-    <img class="dialog-hero" src="${escapeHtml(project.image)}" alt="${escapeHtml(project.imageAlt)}">
+    <img class="dialog-hero" src="${escapeHtml(project.image_external_url || project.image)}" alt="${escapeHtml(project.imageAlt)}">
     <p class="dialog-eyebrow">${escapeHtml(project.kind)} · ${escapeHtml(disciplineNames.join(" / "))}</p>
     <h2 class="dialog-title" id="dialog-title">${escapeHtml(project.title)}</h2>
     <p class="dialog-description">${escapeHtml(project.description)}</p>
