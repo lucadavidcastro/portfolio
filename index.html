@@ -1,1117 +1,170 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Set theme colour for supported browsers to match the dark aesthetic -->
-    <meta name="theme-color" content="#000000" />
-  <title>Luca David Castro - Portfolio</title>
-  <!-- Google Fonts -->
-  <!-- Load Bebas Neue for headings and Montserrat for body text -->
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- Material Icons -->
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
-
-    <!-- Meta description for SEO -->
-    <meta name="description" content="Portfolio de Luca David Castro – Estratega digital y productor de contenidos con experiencia en branding, storytelling y campañas 360° en Latinoamérica." />
-  <!-- AOS Animate on Scroll CSS -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" integrity="sha512-pipDhN+ZKKep/+5Uzj8axGrNmiK6OXSUzM2UtS2k03Yl5Efz45E3p95nR9fnj1V9BcbXnGJFRufgKmvERkZHwQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <!-- Favicon: use the profile illustration as the site icon -->
-  <!-- Point to the profile illustration within the images folder so the favicon loads correctly -->
-  <link rel="icon" type="image/png" href="profile.png" />
-  <!-- Google Translate script: allows visitors to select their preferred language. The widget will render inside the element with ID 'google_translate_element' -->
-  <script type="text/javascript">
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement({
-        pageLanguage: 'es',
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-      }, 'google_translate_element');
-    }
-  </script>
-  <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-  <style>
-    /* Root Variables */
-    :root {
-      /* Primary colour used for the navigation bar */
-      --primary-color: #000000;
-      /* Global page background is a very dark grey */
-      --bg-color: #1a1a1a;
-      /* Secondary backgrounds are slightly lighter than the base */
-      --secondary-color: #242424;
-      /* Default text colour is a light grey for contrast on dark backgrounds */
-      --text-color: #cccccc;
-      /* Heading colour for the most prominent titles */
-      --heading-color: #ffffff;
-      /* Subheading colour used for hero subtitles */
-      --subheading-color: #e0e0e0;
-      /* Accent colour removed to avoid orange; use a light grey for subtle highlights */
-      --accent-color: #aaaaaa;
-      /* Button border and text colour for call‑to‑action elements */
-      --btn-border-color: #aaaaaa;
-      /* Background colour for the hero content box. Increase opacity (40%) so the text remains readable without relying on shadows */
-      --hero-box-bg: rgba(34, 34, 34, 0.4);
-      /* Overlay used for the contact section box. Match the hero’s glass opacity for consistency (40% dark) */
-      --contact-box-bg: rgba(34, 34, 34, 0.4);
-    }
-
-    /* Global Styles */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    /* Enable smooth scrolling for anchor navigation */
-    html {
-      scroll-behavior: smooth;
-    }
-    body {
-      /* Use Montserrat for all body text */
-      font-family: 'Montserrat', sans-serif;
-      color: var(--text-color);
-      background-color: var(--bg-color);
-      line-height: 1.6;
-
-      /* Ensure the body is visible immediately.  Removed the fade‑in effect to prevent blank pages on slow connections. */
-      opacity: 1;
-    }
-
-    /* Noise overlay: applies a subtle grain across the entire page.  Two radial gradients create light and dark speckles.  Pointer events are disabled so it doesn't interfere with interactions. */
-    body::before {
-      content: "";
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-      background-image:
-        radial-gradient(circle, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        radial-gradient(circle, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
-      background-size: 4px 4px;
-      /* Blend normally so noise is visible but subtle */
-      mix-blend-mode: normal;
-    }
-
-    /* Smooth scrolling for anchor links: defined once at the top of the stylesheet */
-    h1, h2, h3, h4, h5, h6 {
-      /* Use Bebas Neue for headings */
-      font-family: 'Bebas Neue', sans-serif;
-      margin-bottom: 0.5em;
-      color: var(--heading-color);
-    }
-    p {
-      margin-bottom: 1em;
-    }
-    a {
-      color: var(--accent-color);
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-
-    /* Container */
-    .container {
-      width: 90%;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    /* Navigation */
-    nav {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      background: var(--primary-color);
-      color: #fff;
-      z-index: 1000;
-    }
-    nav .container {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 60px;
-    }
-    nav .brand {
-      font-size: 1.5em;
-      font-weight: bold;
-      /* Ensure the brand text inherits the heading colour instead of the accent colour */
-      color: var(--heading-color);
-      /* Hide the brand (Inicio) until the user scrolls down a bit */
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-    nav .brand:hover {
-      text-decoration: none;
-      color: var(--heading-color);
-    }
-
-    /* When the page is scrolled, reveal the brand so users can jump back to the top */
-    nav .brand.visible {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    nav .menu {
-      list-style: none;
-      display: flex;
-    }
-    nav .menu li {
-      margin-left: 2em;
-    }
-    nav .menu li a {
-      color: #fff;
-      font-weight: 600;
-    }
-
-    /* Highlight the active navigation link when its section is in view */
-    nav .menu li a.active {
-      color: var(--btn-border-color);
-      border-bottom: 2px solid var(--btn-border-color);
-    }
-
-    /* Language icon styling */
-    /*
-      Style the language selector icon to look like a proper button.  It has a subtle semi‑transparent
-      background and a border so it feels like an interactive control rather than a floating icon.
-      On hover, the background fills with the border colour to indicate it’s clickable.  The icon is
-      inverted so the dark glyph appears white on dark backgrounds.  We increase brightness so it
-      remains clearly visible.
-    */
-        #language-select img {
-          /* Show only the icon itself without any surrounding border or background */
-          width: 28px;
-          height: 28px;
-          padding: 0;
-          border: none;
-          background: transparent;
-          cursor: pointer;
-          /* Invert the colours so the dark glyph appears white on a dark background */
-          filter: invert(1) brightness(2);
-          transition: filter 0.3s ease;
-        }
-        #language-select img:hover {
-          /* Slightly reduce brightness on hover to indicate interactivity */
-          filter: invert(1) brightness(1.5);
-        }
-    /* Hide the Google Translate dropdown by default and style its container */
-    #google_translate_element {
-      display: none;
-      position: absolute;
-      top: 40px;
-      right: 0;
-      background: var(--secondary-color);
-      padding: 10px;
-      border-radius: 6px;
-      z-index: 1000;
-    }
-    /* Style the select dropdown inside the Google Translate widget to blend with the dark theme */
-    #google_translate_element select {
-      background: var(--primary-color);
-      color: var(--text-color);
-      border: 1px solid var(--btn-border-color);
-      padding: 6px 8px;
-      border-radius: 4px;
-    }
-
-    /* Remove any border or background around the language selector list item itself */
-    #language-select {
-      border: none;
-      background: transparent;
-      padding: 0;
-    }
-
-    /* Skip link styles: hidden off screen until keyboard focus */
-    .skip-link {
-      position: absolute;
-      left: -999px;
-      top: auto;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      z-index: 1000;
-    }
-    .skip-link:focus {
-      left: 10px;
-      top: 10px;
-      width: auto;
-      height: auto;
-      padding: 8px 12px;
-      background: var(--secondary-color);
-      color: var(--text-color);
-      border-radius: 4px;
-    }
-
-    /* Provide visible focus outlines for keyboard navigation on interactive elements */
-    a:focus,
-    button:focus,
-    input:focus,
-    textarea:focus,
-    .btn-cta:focus,
-    .btn-project:focus,
-    #lang-icon:focus {
-      outline: 2px dashed var(--btn-border-color);
-      outline-offset: 2px;
-    }
-    /* Hamburger menu icon (for mobile) */
-    #nav-toggle {
-      display: none;
-      font-size: 2em;
-      cursor: pointer;
-    }
-
-    /* Hero Section */
-    #hero {
-      /* Use the supplied high‑resolution background image as the primary backdrop for the hero.  A fixed attachment creates a subtle parallax effect and ensures the same image is also used at the bottom of the page. */
-      background: url('fondo-portfolio.png') center/cover no-repeat fixed;
-      color: var(--text-color);
-      /* Reduce top padding so the hero content box aligns closer to the navigation bar */
-      padding: 60px 20px;
-      text-align: left;
-      border-bottom-left-radius: 50px;
-      border-bottom-right-radius: 50px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Style the background video that sits behind the hero content.  It covers the entire section and uses object-fit to maintain aspect ratio. */
-    #hero video {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: -2;
-      /* Ensure the video does not capture pointer events */
-      pointer-events: none;
-    }
-    #hero .container {
-      min-height: calc(100vh - 60px);
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-    }
-    #hero h1 {
-      font-size: 4em;
-      margin-bottom: 0.2em;
-      color: var(--heading-color);
-      /* Remove text shadow now that the glass effect is more opaque */
-      text-shadow: none;
-    }
-    #hero h2 {
-      font-size: 2.2em;
-      font-weight: 600;
-      margin-bottom: 0.5em;
-      color: var(--subheading-color);
-      /* Remove text shadow to rely on the more opaque background */
-      text-shadow: none;
-    }
-    #hero p {
-      font-size: 1.3em;
-      max-width: 700px;
-      color: var(--text-color);
-      /* Remove text shadow to rely on the more opaque background */
-      text-shadow: none;
-    }
-
-    /* About Section */
-    #about {
-      padding: 80px 20px;
-      background: var(--bg-color);
-    }
-    #about .about-content {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-    }
-    #about .about-text {
-      flex: 1 1 300px;
-      margin-left: 40px;
-    }
-    #about img {
-      /* Display the profile image as a perfect circle with the swirling pattern filling the space */
-      width: 300px;
-      height: 300px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin-bottom: 20px;
-    }
-    #about h2 {
-      margin-bottom: 20px;
-    }
-
-    /* Experience Section */
-    #experience {
-      padding: 60px 20px;
-      background: var(--secondary-color);
-      /* Apply a subtle parallax effect by fixing the section's background relative to the viewport.  This gives depth as users scroll. */
-      background-attachment: fixed;
-    }
-    #experience h2 {
-      text-align: center;
-      margin-bottom: 40px;
-    }
-    .job {
-      /* Display each position as a card with its own dark background and soft shadow. */
-      background: var(--bg-color);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 40px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.4);
-    }
-    .job h3 {
-      font-size: 1.3em;
-      margin-bottom: 5px;
-      font-weight: 600;
-    }
-    .job .job-location {
-      font-size: 0.9em;
-      color: #555;
-      margin-bottom: 10px;
-    }
-    .job ul {
-      list-style: disc;
-      padding-left: 20px;
-    }
-    .job ul li {
-      margin-bottom: 5px;
-    }
-
-    /* Projects Section */
-    #projects {
-      padding: 60px 20px;
-      background: var(--secondary-color);
-      /* Fix the background so it moves more slowly than the foreground, creating a parallax effect. */
-      background-attachment: fixed;
-    }
-    #projects h2 {
-      text-align: center;
-      margin-bottom: 40px;
-    }
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-    }
-    .project {
-      background: var(--primary-color);
-      padding: 15px;
-      border-radius: 5px;
-      text-align: center;
-      overflow: hidden;
-    }
-    .project img {
-      max-width: 100%;
-      border-radius: 5px;
-      margin-bottom: 15px;
-    }
-    .project h3 {
-      margin-bottom: 10px;
-      font-size: 1.2em;
-    }
-    .project p {
-      font-size: 0.95em;
-      color: #555;
-    }
-
-    /* Education Section */
-    #education {
-      padding: 60px 20px;
-      background: var(--secondary-color);
-      background-attachment: fixed;
-    }
-    #education h2 {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-    .education-list {
-       list-style: none;
-       padding: 0;
-       max-width: 600px;
-       /* Reduce bottom margin to minimise gaps at the end of the section */
-       margin: 0 auto 20px auto;
-    }
-    .education-list li {
-      background: var(--bg-color);
-      color: var(--text-color);
-      padding: 10px 15px;
-      border-radius: 5px;
-      margin-bottom: 10px;
-      box-shadow: 0 0 5px rgba(0,0,0,0.3);
-    }
-    .education-list li strong {
-      font-weight: 600;
-    }
-    .education-list li span {
-      color: var(--text-color);
-    }
-    .certificate {
-      text-align: center;
-      margin-top: 20px;
-    }
-    .certificate img {
-      max-width: 100%;
-      height: auto;
-      border: 1px solid var(--btn-border-color);
-    }
-    .certificate figcaption {
-      font-size: 0.9em;
-      margin-top: 5px;
-      color: var(--text-color);
-    }
-
-    /* Skills Section */
-    #skills {
-      padding: 60px 20px;
-      background: var(--secondary-color);
-      background-attachment: fixed;
-    }
-    #skills h2 {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-    .skills-list {
-      list-style: none;
-      padding: 0;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-    .skills-list li {
-      /* Use flexbox to align the custom bullet with the text for multi‑line items */
-      display: flex;
-      align-items: flex-start;
-      margin-bottom: 10px;
-      padding-left: 0;
-      list-style: none;
-      position: relative;
-    }
-    .skills-list li::before {
-      /* Create a small circular bullet with the button border colour */
-      content: '';
-      flex-shrink: 0;
-      width: 8px;
-      height: 8px;
-      margin-right: 10px;
-      margin-top: 8px;
-      border-radius: 50%;
-      background-color: var(--btn-border-color);
-    }
-
-    /* CV Section */
-    #cv {
-      padding: 80px 20px;
-      /* Use secondary colour for contrast within the dark theme */
-      background: var(--secondary-color);
-      color: var(--text-color);
-      text-align: center;
-      border-radius: 50px;
-    }
-    #cv h2 {
-      margin-bottom: 20px;
-      color: var(--heading-color);
-    }
-    #cv p {
-      margin-bottom: 1.2em;
-      font-size: 1.1em;
-      max-width: 800px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    #cv .btn-cta {
-      display: inline-block;
-      padding: 12px 24px;
-      border: 1px solid var(--btn-border-color);
-      color: var(--btn-border-color);
-      border-radius: 25px;
-      font-weight: 600;
-      margin-top: 20px;
-      transition: background 0.3s, color 0.3s;
-    }
-    #cv .btn-cta:hover {
-      background: var(--btn-border-color);
-      color: #000;
-    }
-
-    /* Spacing between multiple buttons in the CV section */
-    #cv .btn-cta + .btn-cta {
-      margin-left: 12px;
-    }
-
-    /* Box that contains all hero content (name, tagline, summary and call‑to‑actions). It is a pure grey overlay without transparency. */
-    .hero-box {
-      background: var(--hero-box-bg);
-      /* Apply a blur to the background behind the hero box to achieve a frosted glass effect */
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      padding: 40px 30px;
-      border-radius: 30px;
-      width: 100%;
-    }
-    .hero-box p {
-      margin-bottom: 1em;
-    }
-
-    /* Responsive typography for hero headings: use clamp to scale between mobile and desktop */
-    .hero-box h1 {
-      font-size: clamp(2rem, 5vw, 3.5rem);
-      margin-bottom: 0.2em;
-    }
-    .hero-box h2 {
-      font-size: clamp(1.3rem, 4vw, 2.5rem);
-      font-weight: 600;
-      margin-bottom: 0.5em;
-    }
-     .hero-box .btn-cta {
-       display: inline-block;
-       padding: 14px 28px;
-       border: 1px solid var(--btn-border-color);
-       /* Darken the default background further for better legibility.  A 15% opacity of white produces a subtle yet more contrasted button that still respects the minimalist palette. */
-       background: rgba(255, 255, 255, 0.15);
-       color: var(--btn-border-color);
-       border-radius: 40px;
-       font-weight: 600;
-       margin-top: 20px;
-       margin-right: 10px;
-       transition: background-color 0.3s ease, color 0.3s ease;
-     }
-     .hero-box .btn-cta:hover {
-       /* On hover, fill the button with the border colour for emphasis */
-       background: var(--btn-border-color);
-       color: #000;
-     }
-    .hero-box .btn-cta + .btn-cta {
-      margin-left: 12px;
-    }
-
-    /* Project button style */
-    .btn-project {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 10px 20px;
-      border: 1px solid var(--btn-border-color);
-      color: var(--btn-border-color);
-      font-weight: 600;
-      border-radius: 25px;
-      transition: background-color 0.3s ease, color 0.3s ease;
-    }
-    .btn-project:hover {
-      background: var(--btn-border-color);
-      color: #000;
-    }
-
-    /* Scroll-to-top button styling */
-    .scroll-top-btn {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      width: 45px;
-      height: 45px;
-      border: none;
-      border-radius: 50%;
-      background: var(--btn-border-color);
-      color: #000;
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      transition: background-color 0.3s ease;
-    }
-    .scroll-top-btn.show {
-      display: flex;
-    }
-    .scroll-top-btn:hover {
-      background: var(--text-color);
-      color: #000;
-    }
-
-    /* Provide visible focus styles for accessibility */
-    a:focus,
-    button:focus,
-    input:focus,
-    textarea:focus {
-      outline: 2px dashed var(--btn-border-color);
-      outline-offset: 2px;
-    }
-
-    /* Contact Section */
-    #contact {
-      /* Reduce vertical spacing between sections */
-      padding: 60px 20px;
-      /* Use the same high‑resolution background as the hero for visual continuity.  The fixed attachment gives a subtle parallax effect. */
-      background: url('fondo-portfolio.png') center/cover no-repeat fixed;
-    }
-    #contact h2 {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-    #contact p {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-    .contact-info {
-      display: flex;
-      justify-content: center;
-      gap: 30px;
-      flex-wrap: wrap;
-     /* Reduce bottom margin to tighten up spacing below the contact details */
-     margin-bottom: 20px;
-    }
-    .contact-info p {
-      margin: 0;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 1em;
-    }
-    .contact-info a {
-      color: var(--text-color);
-      font-weight: 600;
-    }
-    .contact-form {
-      max-width: 500px;
-      margin: 0 auto;
-    }
-    .contact-form form {
-      display: flex;
-      flex-direction: column;
-    }
-    .contact-form label {
-      margin-bottom: 5px;
-      font-weight: 600;
-    }
-    .contact-form input,
-    .contact-form textarea {
-      padding: 10px;
-      margin-bottom: 15px;
-      border: 1px solid var(--btn-border-color);
-      border-radius: 3px;
-      background: var(--bg-color);
-      color: var(--text-color);
-      font: inherit;
-    }
-    /* Style placeholders to ensure they are legible on dark backgrounds */
-    .contact-form input::placeholder,
-    .contact-form textarea::placeholder {
-      color: #777;
-    }
-    }
-    .contact-form textarea {
-      resize: vertical;
-      height: 100px;
-    }
-    .contact-form button {
-      padding: 12px;
-      border: 1px solid var(--btn-border-color);
-      background: transparent;
-      color: var(--btn-border-color);
-      font-size: 1em;
-      font-weight: 600;
-      border-radius: 3px;
-      cursor: pointer;
-      transition: background-color 0.3s ease, color 0.3s ease;
-    }
-    .contact-form button:hover {
-      background: var(--btn-border-color);
-      color: #000;
-    }
-
-    /* Box styling for the contact section. This creates a dark grey container similar to the hero box with a subtle glass effect */
-    .contact-box {
-      background: var(--contact-box-bg);
-      padding: 40px;
-      border-radius: 30px;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 20px;
-      background: var(--primary-color);
-      color: var(--text-color);
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      nav .menu {
-        position: absolute;
-        top: 60px;
-        right: 0;
-        background: var(--primary-color);
-        flex-direction: column;
-        width: 200px;
-        display: none;
-      }
-      nav .menu li {
-        margin: 0;
-        text-align: center;
-        padding: 10px 0;
-        border-top: 1px solid rgba(255,255,255,0.2);
-      }
-      nav .menu li:first-child {
-        border-top: none;
-      }
-      nav .menu.open {
-        display: flex;
-        flex-direction: column;
-      }
-      #nav-toggle {
-        display: block;
-        color: var(--text-color);
-      }
-      #about .about-content {
-        flex-direction: column;
-      }
-      #about .about-text {
-        margin-left: 0;
-      }
-      #hero h1 {
-        font-size: 2.5em;
-      }
-      #hero h2 {
-        font-size: 1.5em;
-      }
-
-      /* On small screens, reduce padding and border radius of the hero box to ensure it fits nicely */
-      .hero-box {
-        padding: 30px 20px;
-        border-radius: 20px;
-      }
-    }
-
-    /* Accessibility: respect prefers-reduced-motion.  If the user has opted for reduced motion,
-       disable smooth scrolling and transitions on animated elements. */
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-      /* Remove transitions on elements that would otherwise animate */
-      .aos-init, .aos-animate {
-        transition: none !important;
-      }
-    }
-
-    /*
-      Combined Education and Skills Section.
-      Define a wrapper section to display the education and skills columns side by side on larger screens
-      and stacked on smaller devices.
-    */
-    #education-skills {
-      padding: 60px 20px;
-      background: var(--secondary-color);
-      background-attachment: fixed;
-    }
-    #education-skills .edu-skills-wrapper {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 2%;
-    }
-    #education-skills .education-column,
-    #education-skills .skills-column {
-      flex: 1 1 48%;
-    }
-    @media (max-width: 768px) {
-      #education-skills .education-column,
-      #education-skills .skills-column {
-        flex: 1 1 100%;
-        margin-bottom: 30px;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11110f">
+  <meta name="description" content="Luca David Castro. Trabajo entre imagen, sonido y escena: dirección, edición, música, diseño y producción audiovisual.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Luca David Castro — Portfolio">
+  <meta property="og:description" content="Un recorrido por disciplinas, proyectos y formas de hacer.">
+  <meta property="og:image" content="hero-bg.png">
+  <title>Luca David Castro — Portfolio</title>
+  <link rel="icon" type="image/png" href="profile.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <!-- Navigation -->
-  <nav id="navbar" role="navigation" aria-label="Navegación principal">
-    <div class="container">
-      <!-- The brand acts as a “Back to top” link labelled Inicio; it appears when the user scrolls down -->
-      <a href="#hero" class="brand" aria-label="Volver al inicio">Inicio</a>
-      <span id="nav-toggle" class="material-icons">menu</span>
-      <ul class="menu" id="nav-menu">
-        <!-- Removed the "Sobre mí" link as the about section has been removed -->
-        <li><a href="#experience" aria-label="Ir a Experiencia">Experiencia</a></li>
-        <li><a href="#projects" aria-label="Ir a Proyectos">Proyectos</a></li>
-        <li><a href="#education" aria-label="Ir a Educación">Educación</a></li>
-        <li><a href="#skills" aria-label="Ir a Habilidades">Habilidades</a></li>
-        <!-- Removed the redundant "Resumen" nav item; the professional summary now lives inside the hero and doesn't require its own navigation link -->
-        <li><a href="#contact" aria-label="Ir a Contacto">Contacto</a></li>
-        <!-- Language selector inserted at the end of the navigation menu for on‑the‑fly translation -->
-        <li id="language-select" style="margin-left: 1em; position: relative;">
-          <!-- Custom icon that toggles the translation dropdown. The icon is white by default to match the navigation bar. -->
-          <img src="translation-icon.png" id="lang-icon" alt="Seleccionar idioma" />
-          <!-- Google Translate element is hidden by default and will appear when the language icon is clicked -->
-          <div id="google_translate_element"></div>
-        </li>
-      </ul>
-    </div>
-  </nav>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-    <!-- Skip link for screen reader users to jump directly to the main content -->
-    <a href="#main-content" class="skip-link">Saltar al contenido</a>
+  <header class="topbar">
+    <a class="wordmark" href="#inicio" aria-label="Luca David Castro, inicio">
+      <span class="wordmark-mark">LDC</span>
+      <span class="wordmark-caption">PORTFOLIO<br>2026—27</span>
+    </a>
 
-    <!-- Main content wrapper starts -->
-    <main id="main-content">
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-menu">
+      <span></span><span></span>
+    </button>
 
-    <!-- Hero Section -->
-    <section id="hero">
-      <!-- Video background for the hero section.  Autoplay, muted and loop ensure a seamless background animation. -->
-      <video autoplay muted loop playsinline>
-        <source src="hero-dust.mp4" type="video/mp4">
-        <!-- Provide a fallback for browsers that do not support the video element -->
-        Tu navegador no soporta el elemento de video.
-      </video>
-      <div class="container" data-aos="fade-up">
-        <div class="hero-box">
-          <h1>Luca David Castro</h1>
-          <h2>Estratega digital & productor de contenidos</h2>
-          <p>Más de 6 años de experiencia en gestión de redes, branding y storytelling audiovisual, especializado en campañas 360° y posicionamiento digital.</p>
-          <p>Con una sólida trayectoria en estrategia digital y producción de contenidos, he colaborado con marcas, artistas y emprendimientos en toda Latinoamérica, desarrollando identidades de marca, campañas 360° y estrategias de posicionamiento tanto orgánicas como pagas. Mi enfoque combina creatividad y análisis de datos para potenciar el alcance y engagement de cada proyecto.</p>
-          <p>Mi experiencia se extiende desde la dirección creativa de lanzamientos musicales y la gestión de redes sociales hasta la coordinación de equipos multidisciplinarios y la implementación de campañas de performance en diversas plataformas.</p>
-          <a href="luca-david-castro-cv.pdf" class="btn-cta" download>Descargar CV</a>
-          <a href="portfolio.pdf" class="btn-cta" download>Ver Portfolio</a>
-          <a href="#contact" class="btn-cta">Hablemos</a>
+    <nav class="site-menu" id="site-menu" aria-label="Navegación principal">
+      <a href="#disciplinas">Disciplinas</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#acerca">Acerca</a>
+      <a class="menu-contact" href="#contacto">Contacto <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-film" aria-hidden="true">
+        <video autoplay muted loop playsinline poster="hero-bg.png">
+          <source src="hero-dust.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+
+      <div class="hero-main">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Creador multidisciplinario · Mendoza, Argentina</p>
+        <h1 id="hero-title">Luca David<br><em>Castro.</em></h1>
+        <p class="hero-statement">Trabajo entre imagen,<br>sonido y escena.</p>
+        <p class="hero-description">Desarrollo proyectos desde distintas disciplinas: a veces detrás de cámara, otras en la edición, el sonido, el diseño o frente a ella.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#disciplinas">Explorar disciplinas <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#trabajos">Ver trabajos seleccionados <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <div class="hero-side" aria-hidden="true">
+        <span>IMAGEN</span>
+        <i></i>
+        <span>SONIDO</span>
+        <i></i>
+        <span>IDEA</span>
+        <i></i>
+        <span>ACCIÓN</span>
+      </div>
+
+      <div class="hero-footer">
+        <span>PORTFOLIO INDEPENDIENTE</span>
+        <span>01 — 06 / DISCIPLINAS</span>
+        <a href="#disciplinas" aria-label="Bajar a disciplinas">SCROLL PARA EXPLORAR ↓</a>
+      </div>
+    </section>
+
+    <section class="section disciplines-section" id="disciplinas" aria-labelledby="disciplines-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow section-kicker">01 / ÁREAS DE TRABAJO</p>
+          <h2 id="disciplines-title">Explorar por<br><em>disciplina.</em></h2>
+        </div>
+        <p class="section-intro">Una misma idea puede pasar por varias manos. En mis proyectos, muchas veces esas manos son las mías. Elegí un área para recorrer el trabajo desde ese lugar.</p>
+      </div>
+      <div class="discipline-list" id="discipline-list">
+        <p class="loading-note">Cargando disciplinas…</p>
+      </div>
+    </section>
+
+    <section class="section work-section" id="trabajos" aria-labelledby="work-title">
+      <div class="work-heading">
+        <div>
+          <p class="eyebrow section-kicker">02 / SELECCIÓN</p>
+          <h2 id="work-title">Trabajos<br><em>seleccionados.</em></h2>
+        </div>
+        <p class="section-intro">Proyectos propios y colaborativos. Cada ficha detalla mi participación: no solamente qué se hizo, sino qué hice yo.</p>
+      </div>
+
+      <div class="filter-bar" id="filter-bar" aria-label="Filtrar trabajos por disciplina">
+        <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">Todo el trabajo</button>
+      </div>
+
+      <div class="project-grid" id="project-grid" aria-live="polite">
+        <p class="loading-note">Cargando proyectos…</p>
+      </div>
+      <p class="work-footnote" id="work-status">Los proyectos pueden aparecer en más de una disciplina. Cada uno conserva una única ficha.</p>
+    </section>
+
+    <section class="about-section" id="acerca" aria-labelledby="about-title">
+      <div class="about-label">
+        <p class="eyebrow section-kicker">03 / UNA FORMA DE HACER</p>
+        <span class="about-index">LDC<br>2026—27</span>
+      </div>
+      <div class="about-content">
+        <h2 id="about-title">No trabajo siempre<br>desde el mismo <em>lugar.</em></h2>
+        <div class="about-copy">
+          <p>Me interesa el proceso completo de una idea: encontrar su lenguaje, decidir cómo se ve, cómo suena y cómo llega a las personas.</p>
+          <p>Por eso mi trabajo cruza música, audiovisual, diseño y contenidos. En cada proyecto asumo el rol que necesita: puedo desarrollar una pieza, resolver una parte concreta o involucrarme en varias etapas.</p>
+          <p>Este portfolio reúne esos recorridos sin separar artificialmente las disciplinas ni adjudicarme trabajos que hicieron otras personas.</p>
+          <a class="text-link" href="luca-david-castro-cv.pdf" target="_blank" rel="noopener">Ver CV en PDF <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
 
-  <!-- About Section removed to avoid duplicating information. -->
+    <section class="experience-strip" aria-label="Experiencia seleccionada">
+      <p class="eyebrow">RECORRIDO</p>
+      <div class="experience-items">
+        <div><span>2025 — 2026</span><strong>La Nave / UNCUYO</strong><small>Producción de contenido audiovisual</small></div>
+        <div><span>2021 — 2025</span><strong>Backbeat Records</strong><small>Dirección de contenidos y estrategia digital</small></div>
+        <div><span>2018 — 2021</span><strong>Sagrado Tattoo</strong><small>Contenidos y producción visual</small></div>
+      </div>
+    </section>
 
-  <!-- Experience Section -->
-  <section id="experience">
-    <div class="container" data-aos="fade-up">
-      <h2>Experiencia profesional</h2>
-      <div class="job" data-aos="fade-up">
-        <h3>Nave Cultural – Productor de Contenido Audiovisual <span>(2025–Actualidad)</span></h3>
-        <p class="job-location">Mendoza, Argentina</p>
-        <ul>
-          <li>Creación y edición de piezas audiovisuales para redes institucionales y campañas culturales.</li>
-          <li>Aplicación de diseño, animación y narrativa visual en estrategias de comunicación digital.</li>
-          <li>Aumento del alcance orgánico y participación del público mediante contenido optimizado para RRSS.</li>
-        </ul>
+    <section class="contact-section" id="contacto" aria-labelledby="contact-title">
+      <div class="contact-topline">
+        <p class="eyebrow">04 / CONTACTO</p>
+        <span>Mendoza, Argentina · Trabajo remoto / presencial</span>
       </div>
-      <div class="job" data-aos="fade-up">
-        <h3>Backbeat Records – Director de Contenidos y Estrategia Digital <span>(2021–2025)</span></h3>
-        <p class="job-location">Argentina</p>
-        <ul>
-          <li>Dirección creativa y planificación de más de 30 lanzamientos musicales.</li>
-          <li>Desarrollo de campañas digitales integrales (Meta, TikTok, Google Ads) con incrementos de engagement del 120% y crecimiento orgánico sostenido.</li>
-          <li>Coordinación de equipos creativos multidisciplinarios y estrategias de posicionamiento, logrando visibilidad en medios y playlists editoriales.</li>
-        </ul>
+      <div class="contact-main">
+        <h2 id="contact-title">¿Qué podemos<br><em>hacer?</em></h2>
+        <div class="contact-copy">
+          <p>Proyectos audiovisuales, música, diseño, contenidos o algo que todavía no tiene nombre.</p>
+          <a class="contact-email" href="mailto:13.luca.castro@gmail.com">Hablemos <span aria-hidden="true">↗</span></a>
+          <div class="social-links">
+            <a href="https://www.instagram.com/ludaca/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+            <a href="https://www.youtube.com/@ludacamusica" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </div>
-      <div class="job" data-aos="fade-up">
-        <h3>Hialuronlips – Community Manager <span>(2021–2022)</span></h3>
-        <p class="job-location">Chile</p>
-        <ul>
-          <li>Creación de contenido y gestión de redes con foco en fidelización y crecimiento orgánico.</li>
-          <li>Diseño de piezas promocionales y calendarización estratégica de contenido (Meta Ads).</li>
-          <li>Incremento del engagement en un 85% y crecimiento de comunidad en +12K seguidores en 6 meses.</li>
-        </ul>
-      </div>
-      <div class="job" data-aos="fade-up">
-        <h3>Titanium Tattoo – Community Manager &amp; Estratega Visual <span>(2020–2021)</span></h3>
-        <p class="job-location">Chile / Brasil</p>
-        <ul>
-          <li>Desarrollo de identidad digital bilingüe (español/portugués).</li>
-          <li>Ejecución de campañas pagas en Meta Ads con ROI positivo y aumento de tráfico web.</li>
-          <li>Coordinación de lanzamientos promocionales con resultados superiores al promedio de CTR del sector.</li>
-        </ul>
-      </div>
-      <div class="job" data-aos="fade-up">
-        <h3>Sagrado Tattoo – Community Manager &amp; Productor Visual <span>(2018–2021)</span></h3>
-        <p class="job-location">Argentina</p>
-        <ul>
-          <li>Gestión integral de Instagram y Facebook.</li>
-          <li>Producción fotográfica, diseño y edición de video.</li>
-          <li>Crecimiento sostenido de la comunidad y consolidación de la marca en el rubro artístico.</li>
-        </ul>
-      </div>
+      <footer class="site-footer">
+        <a class="footer-mark" href="#inicio">LDC<span>®</span></a>
+        <span>© <span id="current-year">2026</span> Luca David Castro</span>
+        <a href="#inicio">Volver arriba ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <button class="dialog-close" type="button" aria-label="Cerrar proyecto">Cerrar <span aria-hidden="true">×</span></button>
+      <div id="dialog-content"></div>
     </div>
-  </section>
+  </dialog>
 
-  <!-- Scroll to top button (appears after scrolling down) -->
-  <button id="scroll-top-btn" aria-label="Volver arriba" class="scroll-top-btn">
-    <span class="material-icons">arrow_upward</span>
-  </button>
-
-  <!-- Projects Section -->
-  <section id="projects">
-    <div class="container" data-aos="fade-up">
-      <h2>Proyectos destacados</h2>
-      <div class="projects-grid">
-        <div class="project" data-aos="fade-up">
-              <img src="project1.png" alt="Icono abstracto que representa el concierto de fin de año del Ballet UNCUYO" loading="lazy" />
-          <h3>Ballet UNCUYO – Concierto de fin de año</h3>
-          <p>Integración estratégica de contenido audiovisual en evento cultural para ampliar su alcance y valor cultural.</p>
-          <a href="https://drive.google.com/drive/folders/1uzIOFAOW1CsSzQlawsg68XiVz6wb8KR0?usp=drive_link" class="btn-project" target="_blank" rel="noopener noreferrer">Ver material</a>
-        </div>
-        <div class="project" data-aos="fade-up">
-              <img src="project2.png" alt="Icono de disco de vinilo estilizado para Backbeat Records" loading="lazy" />
-          <h3>Backbeat Records</h3>
-          <p>Estrategia integral de comunicación para un sello discográfico independiente, logrando presencia en charts y alta visibilidad regional.</p>
-          <a href="https://drive.google.com/drive/folders/1UL3O82JRSamirN-EtStVF5Asz3TzGagU?usp=drive_link" class="btn-project" target="_blank" rel="noopener noreferrer">Ver material</a>
-        </div>
-        <div class="project" data-aos="fade-up">
-              <img src="project3.png" alt="Icono de manos rezando estilizadas para Sagrado Tattoo" loading="lazy" />
-          <h3>Sagrado Tattoo</h3>
-          <p>Reordenamiento identitario y estrategia digital para estudio de tatuajes, definiendo una dirección clara de marca y expandiendo su audiencia.</p>
-          <a href="https://drive.google.com/drive/folders/15msR6zZuA3v6787WyRXc_Qh-vhOw7OW2?usp=drive_link" class="btn-project" target="_blank" rel="noopener noreferrer">Ver material</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Combined Education and Skills Section -->
-  <section id="education-skills">
-    <div class="container edu-skills-wrapper" data-aos="fade-up">
-      <div id="education" class="education-column">
-        <h2>Educación &amp; Formación</h2>
-        <ul class="education-list">
-          <li><strong>Fundamentals of Digital Marketing</strong> – Google <span>(2024)</span></li>
-          <li><strong>Community Manager &amp; Publicidad</strong> – Coderhouse <span>(2023)</span></li>
-          <li><strong>Bachiller en Economía y Administración</strong> – Escuela de Comercio Martín Zapata, UNCuyo <span>(2017)</span></li>
-        </ul>
-      </div>
-      <div id="skills" class="skills-column">
-        <h2>Habilidades técnicas</h2>
-        <ul class="skills-list">
-          <li>Gestión Digital: Estrategia de redes, posicionamiento orgánico y pago, growth marketing, campañas de performance.</li>
-          <li>Herramientas Ads: Meta Ads, TikTok Ads, Google Ads.</li>
-          <li>Producción Audiovisual: Photoshop, Illustrator, Premiere Pro, After Effects, Canva.</li>
-          <li>IA Creativa: Aplicaciones de IA para generación de imagen, video y copywriting.</li>
-          <li>Gestión de Equipos: Coordinación de equipos creativos, planificación de campañas 360°, liderazgo de proyectos.</li>
-          <li>Idiomas: Español nativo | Inglés intermedio-avanzado (B2).</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- Contact Section -->
-  <section id="contact">
-    <div class="container" data-aos="fade-up">
-      <!-- Wrap the contact contents in a box to differentiate the section -->
-      <div class="contact-box">
-        <h2>Contacto</h2>
-        <p>¿Interesado en trabajar juntos?</p>
-        <p>Completa el formulario a continuación o llámame directamente.</p>
-        <div class="contact-info">
-          <p><span class="material-icons">email</span><a href="mailto:13.luca.castro@gmail.com">13.luca.castro@gmail.com</a></p>
-          <p><span class="material-icons">phone</span><a href="tel:+542613059137">+54 261 3059137</a></p>
-          <p><span class="material-icons">place</span>Godoy Cruz, Mendoza, Argentina</p>
-        </div>
-        <div class="contact-form">
-          <form name="contact" method="POST" data-netlify="true">
-            <input type="hidden" name="form-name" value="contact" />
-            <label for="name">Nombre</label>
-            <input type="text" id="name" name="name" placeholder="Tu nombre" autocomplete="name" required />
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="Tu email" autocomplete="email" required />
-            <label for="message">Mensaje</label>
-            <textarea id="message" name="message" placeholder="Tu mensaje" autocomplete="off" required></textarea>
-            <button type="submit">Enviar</button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-    <!-- End of main content -->
-    </main>
-
-  <!-- Footer -->
-  <footer>
-    &copy; 2026 Luca David Castro. Todos los derechos reservados.
-  </footer>
-
-  <!-- AOS Animation JS -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha512-A7AYkLZ5Q4xaqjZJ2jz8NT2BTMLbfhvPzN+I8tgi5KPKpPWJ66ZJqtmhGF9LwOOBVS9UtThEnWJZ8a7WHo6Vag==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script>
-    // Initialize AOS with smoother transitions
-    AOS.init({
-      duration: 800,
-      easing: 'ease-out-cubic',
-      once: true
-    });
-    // Navigation toggle for mobile
-    const navToggle = document.getElementById('nav-toggle');
-    const navMenu = document.getElementById('nav-menu');
-    navToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('open');
-    });
-    // Close nav on menu item click (for one-page navigation)
-    document.querySelectorAll('#nav-menu a').forEach(link => {
-      link.addEventListener('click', () => {
-        navMenu.classList.remove('open');
-      });
-    });
-
-    // Show the navigation brand (Inicio) only when the page is scrolled down
-    // Wrap logic in a load event to ensure the element exists before adding listeners
-    window.addEventListener('load', () => {
-      const brandLink = document.querySelector('nav .brand');
-      function toggleBrand() {
-        if (window.scrollY > 100) {
-          brandLink.classList.add('visible');
-        } else {
-          brandLink.classList.remove('visible');
-        }
-      }
-      // Check immediately in case the page loads at a scrolled position
-      toggleBrand();
-      window.addEventListener('scroll', toggleBrand);
-    });
-
-    // Toggle the language dropdown when clicking the language icon
-    const langIcon = document.getElementById('lang-icon');
-    const translateEl = document.getElementById('google_translate_element');
-    if (langIcon && translateEl) {
-      langIcon.addEventListener('click', () => {
-        if (translateEl.style.display === 'block') {
-          translateEl.style.display = 'none';
-        } else {
-          translateEl.style.display = 'block';
-        }
-      });
-    }
-
-    // Scroll-to-top button behaviour
-    const scrollBtn = document.getElementById('scroll-top-btn');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 300) {
-        scrollBtn.classList.add('show');
-      } else {
-        scrollBtn.classList.remove('show');
-      }
-    });
-    scrollBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    // Highlight navigation links when sections are in view
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('#nav-menu a');
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          navLinks.forEach(link => link.classList.remove('active'));
-          const id = entry.target.getAttribute('id');
-          const activeLink = document.querySelector(`#nav-menu a[href="#${id}"]`);
-          if (activeLink) activeLink.classList.add('active');
-        }
-      });
-    }, { threshold: 0.5 });
-    sections.forEach(section => observer.observe(section));
-
-    // We previously faded the body in on load to create a smooth appearance.  This has been
-    // removed to prevent the page from remaining blank on slow connections.  The body
-    // now starts visible by default.
-  </script>
+  <noscript>
+    <div class="noscript-note">Este portfolio necesita JavaScript para mostrar los proyectos y los filtros por disciplina.</div>
+  </noscript>
 </body>
 </html>
