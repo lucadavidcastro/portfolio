@@ -1,0 +1,86 @@
+backend:
+  name: turbo-github
+  turbo_site_id: REEMPLAZAR_CON_EL_ID_DEL_SITIO_DE_DECAP_TURBO
+  branch: main
+
+locale: es
+site_url: https://lucadavidcastro.github.io/portfolio
+display_url: https://lucadavidcastro.github.io/portfolio
+
+media_folder: media/uploads
+public_folder: /portfolio/media/uploads
+
+collections:
+  - name: portfolio
+    label: Portfolio
+    files:
+      - name: content
+        label: Disciplinas y proyectos
+        file: projects.json
+        fields:
+          - label: Disciplinas
+            name: disciplines
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Identificador, name: id, widget: string, hint: "Sin espacios, en minúsculas. Ejemplo: edicion." }
+              - { label: Nombre visible, name: title, widget: string }
+              - { label: Descripción, name: description, widget: text }
+
+          - label: Proyectos
+            name: projects
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Identificador único, name: id, widget: string, hint: "No repetir y no cambiar una vez publicado." }
+              - { label: Nombre del proyecto, name: title, widget: string }
+              - { label: Tipo de proyecto, name: kind, widget: string }
+              - label: Imagen de portada
+                name: image
+                widget: image
+                required: false
+              - { label: URL externa de portada, name: image_external_url, widget: string, required: false, hint: "Opcional. Úsala para imágenes alojadas en Cloudinary u otro CDN." }
+              - { label: Texto alternativo de portada, name: imageAlt, widget: string }
+              - { label: Texto breve, name: excerpt, widget: text }
+              - { label: Descripción completa, name: description, widget: text }
+              - label: Disciplinas relacionadas
+                name: disciplines
+                widget: list
+                field: { label: ID de disciplina, name: discipline, widget: string }
+                hint: "Usa los identificadores existentes en la sección Disciplinas. Un proyecto puede tener varias."
+              - label: Mi participación
+                name: roles
+                widget: list
+                field: { label: Rol, name: role, widget: string }
+              - label: Material multimedia
+                name: media
+                widget: list
+                required: false
+                summary: "{{fields.type}} — {{fields.caption}}"
+                fields:
+                  - label: Tipo de material
+                    name: type
+                    widget: select
+                    options:
+                      - { label: Imagen, value: image }
+                      - { label: Video MP4, value: video }
+                      - { label: Audio, value: audio }
+                      - { label: YouTube, value: youtube }
+                      - { label: Vimeo, value: vimeo }
+                      - { label: SoundCloud, value: soundcloud }
+                      - { label: Inserción externa compatible, value: embed }
+                      - { label: Documento o descarga, value: file }
+                  - { label: Subir archivo, name: url, widget: file, required: false, hint: "Sube desde tu computadora. Se guardará en el repositorio." }
+                  - { label: URL externa, name: external_url, widget: string, required: false, hint: "Para Cloudinary, YouTube, Vimeo u otro alojamiento. Usa https://." }
+                  - { label: Título, name: title, widget: string, required: false }
+                  - { label: Texto alternativo, name: alt, widget: string, required: false }
+                  - { label: Epígrafe, name: caption, widget: string, required: false }
+                  - { label: Imagen de poster para video, name: poster, widget: image, required: false }
+                  - { label: Formato del documento, name: format, widget: string, required: false, hint: "Ejemplo: PDF, WAV, ZIP." }
+              - label: Enlaces externos
+                name: links
+                widget: list
+                required: false
+                fields:
+                  - { label: Texto del enlace, name: label, widget: string }
+                  - { label: URL, name: url, widget: string }
