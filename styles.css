@@ -158,7 +158,7 @@ h1 em, h2 em { color: var(--acid); font-style: normal; }
 .disciplines-section { background: var(--bg); }
 .discipline-list { max-width: var(--max); margin: 0 auto; border-top: 1px solid var(--line); }
 .discipline-row {
-  width: 100%; display: grid; grid-template-columns: 70px minmax(220px, 1fr) minmax(180px, .65fr) 35px;
+  width: 100%; display: grid; grid-template-columns: 70px minmax(220px, 1fr) minmax(180px, .65fr) 90px 35px;
   align-items: center; gap: 20px; padding: 25px 8px;
   text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--line);
   cursor: pointer; transition: padding .24s ease, background .24s ease;
