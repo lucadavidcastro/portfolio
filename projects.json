@@ -1,0 +1,107 @@
+{
+  "disciplines": [
+    {
+      "id": "direccion",
+      "title": "Dirección y mirada",
+      "description": "Dirección creativa, narrativa y decisiones que definen el lenguaje de un proyecto."
+    },
+    {
+      "id": "edicion",
+      "title": "Edición y montaje",
+      "description": "Ritmo, continuidad y construcción de sentido a través de la imagen y el tiempo."
+    },
+    {
+      "id": "sonido",
+      "title": "Música y sonido",
+      "description": "Composición, producción musical y trabajo sonoro para proyectos propios y audiovisuales."
+    },
+    {
+      "id": "diseno",
+      "title": "Diseño y animación",
+      "description": "Identidad visual, piezas gráficas, recursos visuales y motion graphics."
+    },
+    {
+      "id": "produccion",
+      "title": "Producción y contenidos",
+      "description": "Desarrollo y realización de contenidos, campañas y proyectos culturales o musicales."
+    },
+    {
+      "id": "performance",
+      "title": "Actuación y performance",
+      "description": "Interpretación, presencia escénica y trabajo frente a cámara."
+    }
+  ],
+  "projects": [
+    {
+      "id": "ludaca",
+      "title": "Ludaca",
+      "kind": "Proyecto artístico personal",
+      "image": "profile.png",
+      "imageAlt": "Imagen de identidad del proyecto artístico Ludaca",
+      "excerpt": "Un proyecto musical y artístico donde conviven composición, producción, imagen y performance.",
+      "description": "Ludaca es mi proyecto musical y artístico. Compongo y produzco música, desarrollo su universo visual y audiovisual y trabajo su presentación como intérprete. Es un espacio donde las disciplinas no funcionan por separado: se cruzan en la construcción de una identidad propia.",
+      "disciplines": ["sonido", "diseno", "produccion", "performance"],
+      "roles": [
+        "Composición y producción musical",
+        "Desarrollo visual y de contenidos",
+        "Interpretación y performance"
+      ],
+      "links": [
+        { "label": "YouTube", "url": "https://www.youtube.com/@ludacamusica" },
+        { "label": "Instagram", "url": "https://www.instagram.com/ludaca/" }
+      ]
+    },
+    {
+      "id": "ballet-uncuyo",
+      "title": "Ballet UNCUYO — Concierto de fin de año",
+      "kind": "Proyecto cultural",
+      "image": "project1.png",
+      "imageAlt": "Imagen gráfica asociada al proyecto del Ballet UNCUYO",
+      "excerpt": "Contenido audiovisual vinculado a una producción cultural del Ballet de la Universidad Nacional de Cuyo.",
+      "description": "Proyecto de contenido audiovisual en el contexto de una producción cultural del Ballet UNCUYO. El material disponible reúne piezas asociadas a la comunicación y difusión del evento.",
+      "disciplines": ["produccion"],
+      "roles": [
+        "Producción de contenido audiovisual"
+      ],
+      "links": [
+        { "label": "Ver material del proyecto", "url": "https://drive.google.com/drive/folders/1uzIOFAOW1CsSzQlawsg68XiVz6wb8KR0?usp=drive_link" }
+      ]
+    },
+    {
+      "id": "backbeat-records",
+      "title": "Backbeat Records",
+      "kind": "Industria musical",
+      "image": "project2.png",
+      "imageAlt": "Imagen gráfica asociada a Backbeat Records",
+      "excerpt": "Dirección de contenidos y estrategia digital para un sello discográfico independiente.",
+      "description": "Trabajo de dirección de contenidos y estrategia digital para un sello discográfico independiente. El proyecto incluyó planificación de lanzamientos musicales, comunicación de artistas y desarrollo de campañas digitales.",
+      "disciplines": ["direccion", "produccion"],
+      "roles": [
+        "Dirección de contenidos",
+        "Estrategia digital",
+        "Planificación de lanzamientos musicales"
+      ],
+      "links": [
+        { "label": "Ver material del proyecto", "url": "https://drive.google.com/drive/folders/1UL3O82JRSamirN-EtStVF5Asz3TzGagU?usp=drive_link" }
+      ]
+    },
+    {
+      "id": "sagrado-tattoo",
+      "title": "Sagrado Tattoo",
+      "kind": "Identidad y contenido",
+      "image": "project3.png",
+      "imageAlt": "Imagen gráfica asociada a Sagrado Tattoo",
+      "excerpt": "Dirección de contenidos y producción visual para un estudio de tatuajes.",
+      "description": "Proyecto de comunicación visual para Sagrado Tattoo. El trabajo reunió dirección de contenidos, desarrollo de un manual de identidad y producción de fotografía y video para construir una presencia digital coherente.",
+      "disciplines": ["direccion", "edicion", "diseno", "produccion"],
+      "roles": [
+        "Dirección de contenidos",
+        "Desarrollo de manual de identidad",
+        "Producción fotográfica y audiovisual"
+      ],
+      "links": [
+        { "label": "Ver material del proyecto", "url": "https://drive.google.com/drive/folders/15msR6zZuA3v6787WyRXcQh-vhOw7OW2?usp=drive_link" }
+      ]
+    }
+  ]
+}
