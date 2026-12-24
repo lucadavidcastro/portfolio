@@ -155,7 +155,7 @@ function getEmbedUrl(item) {
       if (host === "youtu.be") videoId = parsed.pathname.slice(1).split("/")[0];
       else if (host === "youtube.com" || host.endsWith(".youtube.com")) videoId = parsed.searchParams.get("v") || parsed.pathname.split("/").filter(Boolean).pop() || "";
       else if (host === "www.youtube-nocookie.com" || host === "youtube-nocookie.com") return raw;
-      return /^[a-zA-Z0-9_-]{6,20}$/.test(videoId) ? \`https://www.youtube-nocookie.com/embed/\${videoId}\` : null;
+      return /^[a-zA-Z0-9_-]{6,20}$/.test(videoId) ? `https://www.youtube-nocookie.com/embed/${videoId}` : null;
     }
 
     if (item.type === "vimeo") {
@@ -163,7 +163,7 @@ function getEmbedUrl(item) {
       if (host === "vimeo.com" || host === "www.vimeo.com") {
         const videoId = parsed.pathname.split("/").filter(Boolean).pop() || "";
         const hash = parsed.searchParams.get("h");
-        return /^\\d+$/.test(videoId) ? \`https://player.vimeo.com/video/\${videoId}\${hash ? \`?h=\${encodeURIComponent(hash)}\` : ""}\` : null;
+        return /^\d+$/.test(videoId) ? `https://player.vimeo.com/video/${videoId}${hash ? `?h=${encodeURIComponent(hash)}` : ""}` : null;
       }
       return null;
     }
@@ -171,7 +171,7 @@ function getEmbedUrl(item) {
     if (item.type === "soundcloud") {
       if (host === "w.soundcloud.com") return raw;
       if (host === "soundcloud.com" || host.endsWith(".soundcloud.com")) {
-        return \`https://w.soundcloud.com/player/?url=\${encodeURIComponent(raw)}&color=%23e16b50&auto_play=false&visual=true\`;
+        return `https://w.soundcloud.com/player/?url=${encodeURIComponent(raw)}&color=%23e16b50&auto_play=false&visual=true`;
       }
       return null;
     }
@@ -183,23 +183,23 @@ function getEmbedUrl(item) {
       const kind = parts[index];
       const id = parts[index + 1];
       if (!["track", "album", "playlist", "artist", "show", "episode"].includes(kind) || !id) return null;
-      return \`https://open.spotify.com/embed/\${kind}/\${encodeURIComponent(id)}\`;
+      return `https://open.spotify.com/embed/${kind}/${encodeURIComponent(id)}`;
     }
 
     if (item.type === "drive") {
-      const match = parsed.pathname.match(/\\/file\\/d\\/([^/]+)/);
+      const match = parsed.pathname.match(/\/file\/d\/([^/]+)/);
       const id = match?.[1] || parsed.searchParams.get("id");
-      return id ? \`https://drive.google.com/file/d/\${encodeURIComponent(id)}/preview\` : null;
+      return id ? `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview` : null;
     }
 
     if (item.type === "loom") {
-      const match = parsed.pathname.match(/\\/share\\/([^/]+)/);
-      return match?.[1] ? \`https://www.loom.com/embed/\${encodeURIComponent(match[1])}\` : null;
+      const match = parsed.pathname.match(/\/share\/([^/]+)/);
+      return match?.[1] ? `https://www.loom.com/embed/${encodeURIComponent(match[1])}` : null;
     }
 
     if (item.type === "tiktok") {
-      const match = parsed.pathname.match(/\\/video\\/(\\d+)/);
-      return match?.[1] ? \`https://www.tiktok.com/player/v1/\${match[1]}?music_info=1&description=1\` : null;
+      const match = parsed.pathname.match(/\/video\/(\d+)/);
+      return match?.[1] ? `https://www.tiktok.com/player/v1/${match[1]}?music_info=1&description=1` : null;
     }
 
     if (item.type === "embed") {
