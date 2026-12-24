@@ -1,4 +1,3 @@
-const disciplineList = document.querySelector("#discipline-list");
 const filterBar = document.querySelector("#filter-bar");
 const projectGrid = document.querySelector("#project-grid");
 const workStatus = document.querySelector("#work-status");
@@ -22,34 +21,10 @@ function projectsFor(disciplineId) {
   return portfolioData.projects.filter((project) => project.disciplines.includes(disciplineId));
 }
 
-function renderDisciplines() {
-  disciplineList.innerHTML = portfolioData.disciplines.map((discipline, index) => {
-    const count = projectsFor(discipline.id).length;
-    return `
-      <button class="discipline-row" type="button" data-discipline="${escapeHtml(discipline.id)}">
-        <span class="discipline-number">0${index + 1}</span>
-        <span class="discipline-title">${escapeHtml(discipline.title)}</span>
-        <span class="discipline-description">${escapeHtml(discipline.description)}</span>
-        <span class="discipline-count">${String(count).padStart(2, "0")} / trabajos</span>
-        <span class="discipline-arrow" aria-hidden="true">↗</span>
-      </button>
-    `;
-  }).join("");
-
-  disciplineList.querySelectorAll("[data-discipline]").forEach((button) => {
-    button.addEventListener("click", () => setFilter(button.dataset.discipline, true));
-  });
-
+function bindHeroDisciplines() {
   document.querySelectorAll("[data-hero-discipline]").forEach((node) => {
-    const line = document.querySelector(`[data-line="${node.dataset.orbit}"]`);
-    const activate = () => {
-      node.classList.add("is-active");
-      line?.classList.add("is-lit");
-    };
-    const deactivate = () => {
-      node.classList.remove("is-active");
-      line?.classList.remove("is-lit");
-    };
+    const activate = () => node.classList.add("is-active");
+    const deactivate = () => node.classList.remove("is-active");
     node.addEventListener("mouseenter", activate);
     node.addEventListener("mouseleave", deactivate);
     node.addEventListener("focus", activate);
@@ -143,6 +118,30 @@ function getSafeMediaUrl(value) {
   }
 }
 
+function inferMediaType(value) {
+  const safeUrl = getSafeMediaUrl(value);
+  if (!safeUrl) return "link";
+  try {
+    const parsed = new URL(safeUrl, window.location.href);
+    const host = parsed.hostname.toLowerCase();
+    const path = parsed.pathname.toLowerCase();
+
+    if (host === "youtu.be" || host === "youtube.com" || host.endsWith(".youtube.com")) return "youtube";
+    if (host === "vimeo.com" || host.endsWith(".vimeo.com")) return "vimeo";
+    if (host === "soundcloud.com" || host.endsWith(".soundcloud.com")) return "soundcloud";
+    if (host === "open.spotify.com") return "spotify";
+    if ((host === "drive.google.com" || host === "docs.google.com") && /\/file\/d\/[^/]+/.test(path)) return "drive";
+    if ((host === "loom.com" || host === "www.loom.com") && /\/share\//.test(path)) return "loom";
+    if (host === "www.tiktok.com" && /\/video\/\d+/.test(path)) return "tiktok";
+    if (/\.(mp4|webm|mov|m4v)(?:$)/i.test(path)) return "video";
+    if (/\.(mp3|wav|m4a|aac|ogg|flac)(?:$)/i.test(path)) return "audio";
+    if (/\.(png|jpe?g|gif|webp|avif)(?:$)/i.test(path)) return "image";
+    return "link";
+  } catch {
+    return "link";
+  }
+}
+
 function getEmbedUrl(item) {
   const raw = getSafeMediaUrl(item.url || item.external_url || item.embedUrl);
   if (!raw) return null;
@@ -153,47 +152,82 @@ function getEmbedUrl(item) {
 
     if (item.type === "youtube") {
       let videoId = "";
-      if (host === "youtu.be") videoId = parsed.pathname.slice(1);
-      else if (host.endsWith("youtube.com")) videoId = parsed.searchParams.get("v") || parsed.pathname.split("/").filter(Boolean).pop() || "";
+      if (host === "youtu.be") videoId = parsed.pathname.slice(1).split("/")[0];
+      else if (host === "youtube.com" || host.endsWith(".youtube.com")) videoId = parsed.searchParams.get("v") || parsed.pathname.split("/").filter(Boolean).pop() || "";
       else if (host === "www.youtube-nocookie.com" || host === "youtube-nocookie.com") return raw;
-      return /^[a-zA-Z0-9_-]{6,20}$/.test(videoId) ? `https://www.youtube-nocookie.com/embed/${videoId}` : null;
+      return /^[a-zA-Z0-9_-]{6,20}$/.test(videoId) ? \`https://www.youtube-nocookie.com/embed/\${videoId}\` : null;
     }
 
     if (item.type === "vimeo") {
       if (host === "player.vimeo.com") return raw;
       if (host === "vimeo.com" || host === "www.vimeo.com") {
         const videoId = parsed.pathname.split("/").filter(Boolean).pop() || "";
-        return /^\d+$/.test(videoId) ? `https://player.vimeo.com/video/${videoId}` : null;
+        const hash = parsed.searchParams.get("h");
+        return /^\\d+$/.test(videoId) ? \`https://player.vimeo.com/video/\${videoId}\${hash ? \`?h=\${encodeURIComponent(hash)}\` : ""}\` : null;
       }
       return null;
     }
 
     if (item.type === "soundcloud") {
       if (host === "w.soundcloud.com") return raw;
+      if (host === "soundcloud.com" || host.endsWith(".soundcloud.com")) {
+        return \`https://w.soundcloud.com/player/?url=\${encodeURIComponent(raw)}&color=%23e16b50&auto_play=false&visual=true\`;
+      }
       return null;
     }
 
-    const allowedHosts = [
-      "www.youtube.com", "youtube.com", "www.youtube-nocookie.com", "youtube-nocookie.com",
-      "player.vimeo.com", "w.soundcloud.com", "open.spotify.com"
-    ];
-    return allowedHosts.includes(host) ? raw : null;
+    if (item.type === "spotify") {
+      if (host !== "open.spotify.com") return null;
+      const parts = parsed.pathname.split("/").filter(Boolean);
+      const index = parts[0] === "embed" ? 1 : 0;
+      const kind = parts[index];
+      const id = parts[index + 1];
+      if (!["track", "album", "playlist", "artist", "show", "episode"].includes(kind) || !id) return null;
+      return \`https://open.spotify.com/embed/\${kind}/\${encodeURIComponent(id)}\`;
+    }
+
+    if (item.type === "drive") {
+      const match = parsed.pathname.match(/\\/file\\/d\\/([^/]+)/);
+      const id = match?.[1] || parsed.searchParams.get("id");
+      return id ? \`https://drive.google.com/file/d/\${encodeURIComponent(id)}/preview\` : null;
+    }
+
+    if (item.type === "loom") {
+      const match = parsed.pathname.match(/\\/share\\/([^/]+)/);
+      return match?.[1] ? \`https://www.loom.com/embed/\${encodeURIComponent(match[1])}\` : null;
+    }
+
+    if (item.type === "tiktok") {
+      const match = parsed.pathname.match(/\\/video\\/(\\d+)/);
+      return match?.[1] ? \`https://www.tiktok.com/player/v1/\${match[1]}?music_info=1&description=1\` : null;
+    }
+
+    if (item.type === "embed") {
+      const allowedHosts = [
+        "www.youtube.com", "youtube.com", "www.youtube-nocookie.com", "youtube-nocookie.com",
+        "player.vimeo.com", "w.soundcloud.com", "open.spotify.com", "drive.google.com",
+        "www.loom.com", "loom.com", "www.tiktok.com"
+      ];
+      return allowedHosts.includes(host) ? raw : null;
+    }
+    return null;
   } catch {
     return null;
   }
 }
-
 function renderProjectMedia(project) {
   const items = Array.isArray(project.media) ? project.media : [];
   if (!items.length) return "";
 
-  const rendered = items.map((item) => {
+  const rendered = items.map((source) => {
+    const item = typeof source === "string" ? { url: source } : source;
+    const type = item.type || inferMediaType(item.url || item.external_url);
     const title = escapeHtml(item.title || item.caption || "Material del proyecto");
     const caption = item.caption ? `<figcaption>${escapeHtml(item.caption)}</figcaption>` : "";
     const url = getSafeMediaUrl(item.url || item.external_url);
 
-    if (item.type === "embed" || item.type === "youtube" || item.type === "vimeo" || item.type === "soundcloud") {
-      const embedUrl = getEmbedUrl(item);
+    if (["embed", "youtube", "vimeo", "soundcloud", "spotify", "drive", "loom", "tiktok"].includes(type)) {
+      const embedUrl = getEmbedUrl({...item, type});
       if (!embedUrl) return "";
       return `<figure class="dialog-media-item dialog-embed">
         <iframe src="${escapeHtml(embedUrl)}" title="${title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -203,7 +237,7 @@ function renderProjectMedia(project) {
 
     if (!url) return "";
 
-    if (item.type === "video") {
+    if (type === "video") {
       const poster = getSafeMediaUrl(item.poster);
       return `<figure class="dialog-media-item">
         <video controls playsinline preload="metadata" ${poster ? `poster="${escapeHtml(poster)}"` : ""}>
@@ -214,7 +248,7 @@ function renderProjectMedia(project) {
       </figure>`;
     }
 
-    if (item.type === "audio") {
+    if (type === "audio") {
       return `<figure class="dialog-media-item dialog-audio">
         <div class="dialog-audio-title">${title}</div>
         <audio controls preload="none" src="${escapeHtml(url)}">Tu navegador no puede reproducir este audio.</audio>
@@ -222,7 +256,7 @@ function renderProjectMedia(project) {
       </figure>`;
     }
 
-    if (item.type === "file") {
+    if (type === "file") {
       return `<div class="dialog-file">
         <span class="dialog-file-label">ARCHIVO / ${escapeHtml(item.format || "DOCUMENTO")}</span>
         <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${title} <span aria-hidden="true">↗</span></a>
@@ -230,11 +264,15 @@ function renderProjectMedia(project) {
       </div>`;
     }
 
-    if (item.type === "image") {
+    if (type === "image") {
       return `<figure class="dialog-media-item">
         <img src="${escapeHtml(url)}" alt="${escapeHtml(item.alt || item.caption || title)}" loading="lazy" decoding="async">
         ${caption}
       </figure>`;
+    }
+
+    if (type === "link" && url) {
+      return `<div class="dialog-file"><span class="dialog-file-label">ENLACE EXTERNO</span><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${title} ↗</a>${caption}</div>`;
     }
 
     return "";
@@ -290,12 +328,11 @@ async function initPortfolio() {
     if (!response.ok) throw new Error(`No se pudo cargar projects.json (${response.status})`);
     portfolioData = await response.json();
 
-    renderDisciplines();
+    bindHeroDisciplines();
     renderFilters();
     renderProjects();
   } catch (error) {
     console.error("Portfolio: error al cargar los proyectos.", error);
-    disciplineList.innerHTML = '<p class="loading-note">No se pudieron cargar las disciplinas.</p>';
     projectGrid.innerHTML = '<p class="empty-state">No se pudo cargar la selección de trabajos. Recarga la página o revisa la conexión.</p>';
     workStatus.textContent = "Error al cargar projects.json.";
   }
