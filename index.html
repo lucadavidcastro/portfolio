@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261223-2">
-  <script src="app.js?v=20261223-2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261224-3">
+  <script src="app.js?v=20261224-3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -23,7 +23,7 @@
   <header class="topbar">
     <a class="wordmark" href="#inicio" aria-label="Luca David Castro, inicio">
       <span class="wordmark-mark">LDC</span>
-      <span class="wordmark-caption">PORTFOLIO<br>2026—27</span>
+      <span class="wordmark-caption">PORTFOLIO</span>
     </a>
 
     <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-menu">
@@ -31,7 +31,6 @@
     </button>
 
     <nav class="site-menu" id="site-menu" aria-label="Navegación principal">
-      <a href="#disciplinas">Disciplinas</a>
       <a href="#trabajos">Trabajos</a>
       <a href="#acerca">Acerca</a>
       <a class="menu-contact" href="#contacto">Contacto <span aria-hidden="true">↗</span></a>
@@ -49,62 +48,40 @@
 
       <div class="hero-topline">
         <p class="eyebrow"><span class="eyebrow-dot"></span> Portfolio independiente</p>
-        <p class="hero-location">MENDOZA, ARGENTINA · 2026—27</p>
+        <p class="hero-location">MENDOZA, ARGENTINA</p>
       </div>
 
       <div class="hero-orbit" aria-label="Explorar disciplinas">
-        <svg class="orbit-lines" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
-          <line data-line="01" x1="500" y1="300" x2="200" y2="110"></line>
-          <line data-line="02" x1="500" y1="300" x2="800" y2="110"></line>
-          <line data-line="03" x1="500" y1="300" x2="860" y2="300"></line>
-          <line data-line="04" x1="500" y1="300" x2="800" y2="490"></line>
-          <line data-line="05" x1="500" y1="300" x2="200" y2="490"></line>
-          <line data-line="06" x1="500" y1="300" x2="140" y2="300"></line>
-        </svg>
-
         <div class="hero-center">
           <p class="hero-center-kicker">UNIVERSO CREATIVO / LDC</p>
           <h1 id="hero-title">Luca David<br><em>Castro.</em></h1>
           <p class="hero-center-caption">Distintas disciplinas.<br>Un mismo universo.</p>
         </div>
 
-        <a class="orbit-node node-01" href="#trabajos" data-hero-discipline="direccion" data-orbit="01">
-          <span class="node-index">01</span><span class="node-title">Dirección y mirada</span><span class="node-arrow" aria-hidden="true">↗</span>
+        <a class="orbit-node node-01" href="#trabajos" data-hero-discipline="direccion">
+          <span class="node-index">01</span><span class="node-title">Dirección</span><span class="node-arrow" aria-hidden="true">↗</span>
         </a>
-        <a class="orbit-node node-02" href="#trabajos" data-hero-discipline="edicion" data-orbit="02">
-          <span class="node-index">02</span><span class="node-title">Edición y montaje</span><span class="node-arrow" aria-hidden="true">↗</span>
+        <a class="orbit-node node-02" href="#trabajos" data-hero-discipline="performance">
+          <span class="node-index">02</span><span class="node-title">Actuación</span><span class="node-arrow" aria-hidden="true">↗</span>
         </a>
-        <a class="orbit-node node-03" href="#trabajos" data-hero-discipline="sonido" data-orbit="03">
-          <span class="node-index">03</span><span class="node-title">Música y sonido</span><span class="node-arrow" aria-hidden="true">↗</span>
+        <a class="orbit-node node-03" href="#trabajos" data-hero-discipline="produccion">
+          <span class="node-index">03</span><span class="node-title">Producción de contenido</span><span class="node-arrow" aria-hidden="true">↗</span>
         </a>
-        <a class="orbit-node node-04" href="#trabajos" data-hero-discipline="diseno" data-orbit="04">
-          <span class="node-index">04</span><span class="node-title">Diseño y animación</span><span class="node-arrow" aria-hidden="true">↗</span>
+        <a class="orbit-node node-04" href="#trabajos" data-hero-discipline="edicion">
+          <span class="node-index">04</span><span class="node-title">Edición y montaje</span><span class="node-arrow" aria-hidden="true">↗</span>
         </a>
-        <a class="orbit-node node-05" href="#trabajos" data-hero-discipline="produccion" data-orbit="05">
-          <span class="node-index">05</span><span class="node-title">Producción y contenidos</span><span class="node-arrow" aria-hidden="true">↗</span>
+        <a class="orbit-node node-05" href="#trabajos" data-hero-discipline="sonido">
+          <span class="node-index">05</span><span class="node-title">Música y sonido</span><span class="node-arrow" aria-hidden="true">↗</span>
         </a>
-        <a class="orbit-node node-06" href="#trabajos" data-hero-discipline="performance" data-orbit="06">
-          <span class="node-index">06</span><span class="node-title">Actuación y performance</span><span class="node-arrow" aria-hidden="true">↗</span>
+        <a class="orbit-node node-06" href="#trabajos" data-hero-discipline="diseno">
+          <span class="node-index">06</span><span class="node-title">Diseño de animación</span><span class="node-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
 
       <div class="hero-footer">
         <span>PORTFOLIO INDEPENDIENTE</span>
         <span>06 DISCIPLINAS / UN RECORRIDO</span>
-        <a href="#disciplinas">SCROLL PARA EXPLORAR ↓</a>
-      </div>
-    </section>
-
-    <section class="section disciplines-section" id="disciplinas" aria-labelledby="disciplines-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow section-kicker">01 / ÁREAS DE TRABAJO</p>
-          <h2 id="disciplines-title">Explorar por<br><em>disciplina.</em></h2>
-        </div>
-        <p class="section-intro">Una misma idea puede pasar por varias manos. En mis proyectos, muchas veces esas manos son las mías. Elegí un área para recorrer el trabajo desde ese lugar.</p>
-      </div>
-      <div class="discipline-list" id="discipline-list">
-        <p class="loading-note">Cargando disciplinas…</p>
+        <a href="#trabajos">SCROLL PARA VER TRABAJOS ↓</a>
       </div>
     </section>
 
@@ -130,7 +107,7 @@
     <section class="about-section" id="acerca" aria-labelledby="about-title">
       <div class="about-label">
         <p class="eyebrow section-kicker">03 / UNA FORMA DE HACER</p>
-        <span class="about-index">LDC<br>2026—27</span>
+        <span class="about-index">LDC</span>
       </div>
       <div class="about-content">
         <h2 id="about-title">No trabajo siempre<br>desde el mismo <em>lugar.</em></h2>
