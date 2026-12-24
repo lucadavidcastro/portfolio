@@ -59,7 +59,7 @@ Para imágenes y clips que deban servirse desde una CDN, se puede usar Cloudinar
 4. Pega esa URL en `image` para la portada o dentro de `media` para el material que se muestra en la ficha.
 5. Comparte conmigo la URL y el nombre del proyecto para incorporarlo a la web.
 
-Para videos completos también puedes usar YouTube o Vimeo. En ese caso agrega un elemento `youtube` o `vimeo` y proporciona el enlace normal del video. Para documentos, añade un elemento `file` o un enlace externo. En Google Drive, configura el acceso como **Cualquier persona con el enlace — Lector** si el material debe ser público.
+Para videos completos también puedes usar YouTube o Vimeo. En ese caso agrega un elemento `youtube` o `vimeo` y proporciona el enlace normal del video. También puedes pegar enlaces de publicaciones y Reels públicos de Instagram usando el tipo `instagram`. Para documentos, añade un elemento `file` o un enlace externo. En Google Drive, configura el acceso como **Cualquier persona con el enlace — Lector** si el material debe ser público.
 
 ### Formato para incorporar archivos a una ficha
 
@@ -98,7 +98,7 @@ Añade un array `media` al proyecto. Puedes mezclar imágenes, videos, audios, r
 ]
 ```
 
-Tipos admitidos: `image`, `video`, `audio`, `youtube`, `vimeo`, `soundcloud`, `embed` y `file`. Para `embed`, usa únicamente una URL de inserción de un proveedor compatible.
+Tipos admitidos: `image`, `video`, `audio`, `youtube`, `vimeo`, `soundcloud`, `instagram`, `embed` y `file`. Para Instagram, pega el enlace directo de una publicación o Reel público; no se admiten Stories, publicaciones privadas ni cuentas que hayan desactivado las inserciones. El sitio carga el reproductor oficial de Instagram al abrir la ficha. Para `embed`, usa únicamente una URL de inserción de un proveedor compatible.
 
 La portada del proyecto acepta una URL local o HTTPS. El material multimedia aparece dentro de la ficha del proyecto.
 
