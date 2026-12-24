@@ -39,6 +39,26 @@ function renderDisciplines() {
   disciplineList.querySelectorAll("[data-discipline]").forEach((button) => {
     button.addEventListener("click", () => setFilter(button.dataset.discipline, true));
   });
+
+  document.querySelectorAll("[data-hero-discipline]").forEach((node) => {
+    const line = document.querySelector(`[data-line="${node.dataset.orbit}"]`);
+    const activate = () => {
+      node.classList.add("is-active");
+      line?.classList.add("is-lit");
+    };
+    const deactivate = () => {
+      node.classList.remove("is-active");
+      line?.classList.remove("is-lit");
+    };
+    node.addEventListener("mouseenter", activate);
+    node.addEventListener("mouseleave", deactivate);
+    node.addEventListener("focus", activate);
+    node.addEventListener("blur", deactivate);
+    node.addEventListener("click", (event) => {
+      event.preventDefault();
+      setFilter(node.dataset.heroDiscipline, true);
+    });
+  });
 }
 
 function renderFilters() {
