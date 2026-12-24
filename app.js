@@ -61,11 +61,11 @@ function renderProjects() {
 
   projectGrid.innerHTML = projects.map((project, index) => {
     const disciplineNames = project.disciplines.map((id) => getDiscipline(id)?.title).filter(Boolean);
-    const shortRoles = project.roles.slice(0, 2).join(" · ");
+    const shortRoles = (project.roles || []).slice(0, 2).join(" · ") || (project.pendingMaterial ? "Material en actualización" : "");
     return `
       <button class="project-card" type="button" data-project="${escapeHtml(project.id)}" aria-label="Abrir proyecto ${escapeHtml(project.title)}">
         <span class="project-image-wrap">
-          <img class="project-image" src="${escapeHtml(project.image_external_url || project.image)}" alt="${escapeHtml(project.imageAlt)}" loading="lazy" decoding="async">
+          ${(project.image_external_url || project.image) ? `<img class="project-image" src="${escapeHtml(project.image_external_url || project.image)}" alt="${escapeHtml(project.imageAlt || project.title)}" loading="lazy" decoding="async">` : `<span class="project-placeholder"><span class="project-placeholder-kicker">MATERIAL EN ACTUALIZACIÓN</span><strong>${escapeHtml(project.title)}</strong><span class="project-placeholder-foot">LDC / ARCHIVO</span></span>`}
           <span class="project-image-label">${escapeHtml(project.kind)}</span>
           <span class="project-number">0${index + 1} / ${String(projects.length).padStart(2, "0")}</span>
         </span>
@@ -133,6 +133,7 @@ function inferMediaType(value) {
     if ((host === "drive.google.com" || host === "docs.google.com") && /\/file\/d\/[^/]+/.test(path)) return "drive";
     if ((host === "loom.com" || host === "www.loom.com") && /\/share\//.test(path)) return "loom";
     if (host === "www.tiktok.com" && /\/video\/\d+/.test(path)) return "tiktok";
+    if ((host === "www.instagram.com" || host === "instagram.com") && /^\/(p|reel|tv)\/[^/]+/.test(path)) return "instagram";
     if (/\.(mp4|webm|mov|m4v)(?:$)/i.test(path)) return "video";
     if (/\.(mp3|wav|m4a|aac|ogg|flac)(?:$)/i.test(path)) return "audio";
     if (/\.(png|jpe?g|gif|webp|avif)(?:$)/i.test(path)) return "image";
@@ -226,6 +227,10 @@ function renderProjectMedia(project) {
     const caption = item.caption ? `<figcaption>${escapeHtml(item.caption)}</figcaption>` : "";
     const url = getSafeMediaUrl(item.url || item.external_url);
 
+    if (type === "instagram" && url) {
+      return `<figure class="dialog-media-item dialog-instagram"><blockquote class="instagram-media" data-instgrm-permalink="${escapeHtml(url)}" data-instgrm-version="14"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Ver publicación en Instagram</a></blockquote>${caption}</figure>`;
+    }
+
     if (["embed", "youtube", "vimeo", "soundcloud", "spotify", "drive", "loom", "tiktok"].includes(type)) {
       const embedUrl = getEmbedUrl({...item, type});
       if (!embedUrl) return "";
@@ -284,6 +289,30 @@ function renderProjectMedia(project) {
   </section>` : "";
 }
 
+function processInstagramEmbeds() {
+  const embeds = dialogContent.querySelectorAll(".instagram-media");
+  if (!embeds.length) return;
+
+  const process = () => {
+    if (window.instgrm?.Embeds?.process) window.instgrm.Embeds.process();
+  };
+
+  if (window.instgrm?.Embeds?.process) {
+    process();
+    return;
+  }
+
+  let script = document.querySelector('script[src="https://www.instagram.com/embed.js"]');
+  if (!script) {
+    script = document.createElement("script");
+    script.src = "https://www.instagram.com/embed.js";
+    script.async = true;
+    script.onload = process;
+    document.body.appendChild(script);
+  } else {
+    script.addEventListener("load", process, { once: true });
+  }
+}
 function openProject(projectId) {
   const project = portfolioData.projects.find((item) => item.id === projectId);
   if (!project) return;
@@ -296,7 +325,7 @@ function openProject(projectId) {
   }).filter(Boolean).join("");
 
   dialogContent.innerHTML = `
-    <img class="dialog-hero" src="${escapeHtml(project.image_external_url || project.image)}" alt="${escapeHtml(project.imageAlt)}">
+    ${(project.image_external_url || project.image) ? `<img class="dialog-hero" src="${escapeHtml(project.image_external_url || project.image)}" alt="${escapeHtml(project.imageAlt || project.title)}">` : `<div class="dialog-placeholder"><span>MATERIAL EN ACTUALIZACIÓN</span><strong>${escapeHtml(project.title)}</strong></div>`}
     <p class="dialog-eyebrow">${escapeHtml(project.kind)} · ${escapeHtml(disciplineNames.join(" / "))}</p>
     <h2 class="dialog-title" id="dialog-title">${escapeHtml(project.title)}</h2>
     <p class="dialog-description">${escapeHtml(project.description)}</p>
@@ -304,7 +333,7 @@ function openProject(projectId) {
     <div class="dialog-details">
       <div>
         <h3>Mi participación</h3>
-        <ul class="dialog-role-list">${project.roles.map((role) => `<li>${escapeHtml(role)}</li>`).join("")}</ul>
+        <ul class="dialog-role-list">${(project.roles || []).length ? project.roles.map((role) => `<li>${escapeHtml(role)}</li>`).join("") : "<li>La participación y los créditos específicos se completarán al incorporar el material.</li>"}</ul>
       </div>
       <div>
         <h3>Enlaces y material externo</h3>
@@ -312,6 +341,7 @@ function openProject(projectId) {
       </div>
     </div>
   `;
+  processInstagramEmbeds();
   if (typeof dialog.showModal === "function") dialog.showModal();
   else dialog.setAttribute("open", "");
   document.body.classList.add("dialog-open");
