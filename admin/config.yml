@@ -40,7 +40,8 @@ collections:
                 widget: image
                 required: false
               - { label: URL externa de portada, name: image_external_url, widget: string, required: false, hint: "Opcional. Úsala para imágenes alojadas en Cloudinary u otro CDN." }
-              - { label: Texto alternativo de portada, name: imageAlt, widget: string }
+              - { label: Texto alternativo de portada, name: imageAlt, widget: string, required: false }
+              - { label: Material pendiente de actualizar, name: pendingMaterial, widget: boolean, required: false, default: false }
               - { label: Texto breve, name: excerpt, widget: text }
               - { label: Descripción completa, name: description, widget: text }
               - label: Disciplinas relacionadas
@@ -51,6 +52,7 @@ collections:
               - label: Mi participación
                 name: roles
                 widget: list
+                required: false
                 field: { label: Rol, name: role, widget: string }
               - label: Material multimedia
                 name: media
@@ -68,6 +70,7 @@ collections:
                       - { label: YouTube, value: youtube }
                       - { label: Vimeo, value: vimeo }
                       - { label: SoundCloud, value: soundcloud }
+                      - { label: Instagram, value: instagram }
                       - { label: Inserción externa compatible, value: embed }
                       - { label: Documento o descarga, value: file }
                   - { label: Subir archivo, name: url, widget: file, required: false, hint: "Sube desde tu computadora. Se guardará en el repositorio." }
