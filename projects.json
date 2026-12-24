@@ -84,28 +84,23 @@
       ]
     },
     {
-      "id": "backbeat-records",
-      "title": "Backbeat Records",
-      "kind": "Industria musical",
-      "image": "project2.png",
-      "imageAlt": "Imagen gráfica asociada a Backbeat Records",
-      "excerpt": "Dirección de contenidos y estrategia digital para un sello discográfico independiente.",
-      "description": "Trabajo de dirección de contenidos y estrategia digital para un sello discográfico independiente. El proyecto incluyó planificación de lanzamientos musicales, comunicación de artistas y desarrollo de campañas digitales.",
+      "id": "spaghetti-western",
+      "title": "Spaghetti Western",
+      "kind": "Proyecto asociado a Backbeat Records",
+      "excerpt": "Pieza destacada del trabajo vinculado a Backbeat Records. La selección y descripción específica se completarán con el material del portfolio anterior.",
+      "description": "Esta ficha da protagonismo a Spaghetti Western y conserva Backbeat Records como contexto del trabajo. La presentación, los créditos específicos y la selección de piezas se actualizarán al incorporar el material del portfolio anterior.",
       "disciplines": [
         "direccion",
         "produccion"
       ],
-      "roles": [
-        "Dirección de contenidos",
-        "Estrategia digital",
-        "Planificación de lanzamientos musicales"
-      ],
+      "roles": [],
       "links": [
         {
           "label": "Ver material del proyecto",
           "url": "https://drive.google.com/drive/folders/1UL3O82JRSamirN-EtStVF5Asz3TzGagU?usp=drive_link"
         }
-      ]
+      ],
+      "pendingMaterial": true
     },
     {
       "id": "sagrado-tattoo",
@@ -132,6 +127,82 @@
           "url": "https://drive.google.com/drive/folders/15msR6zZuA3v6787WyRXc_Qh-vhOw7OW2?usp=drive_link"
         }
       ]
+    },
+    {
+      "id": "producciones-precarias-corto-01",
+      "title": "Cortometraje I",
+      "kind": "Producciones Precarias · Cortometraje",
+      "excerpt": "Primer cortometraje de Producciones Precarias. Ficha preparada para incorporar la pieza y sus créditos.",
+      "description": "Ficha provisional del primer cortometraje realizado con Producciones Precarias. El título definitivo, la descripción, los créditos y los materiales se completarán al incorporar las piezas originales.",
+      "disciplines": [],
+      "roles": [],
+      "pendingMaterial": true
+    },
+    {
+      "id": "producciones-precarias-corto-02",
+      "title": "Cortometraje II",
+      "kind": "Producciones Precarias · Cortometraje",
+      "excerpt": "Segundo cortometraje de Producciones Precarias. Ficha preparada para incorporar la pieza y sus créditos.",
+      "description": "Ficha provisional del segundo cortometraje realizado con Producciones Precarias. El título definitivo, la descripción, los créditos y los materiales se completarán al incorporar las piezas originales.",
+      "disciplines": [],
+      "roles": [],
+      "pendingMaterial": true
+    },
+    {
+      "id": "todotrucho",
+      "title": "TodoTrucho",
+      "kind": "Proyecto de contenidos y performance",
+      "excerpt": "Actuación y creación de contenidos para TodoTrucho.",
+      "description": "Trabajo en TodoTrucho, con participación tanto en la actuación como en la creación de contenidos. La selección de piezas y el desarrollo del proyecto se completarán con el material que se incorpore.",
+      "disciplines": [
+        "performance",
+        "produccion"
+      ],
+      "roles": [
+        "Actuación",
+        "Creación de contenidos"
+      ],
+      "pendingMaterial": true
+    },
+    {
+      "id": "copa-west",
+      "title": "Copa West",
+      "kind": "Proyecto de contenidos y performance",
+      "excerpt": "Actuación y creación de contenidos para Copa West.",
+      "description": "Trabajo en Copa West, con participación tanto en la actuación como en la creación de contenidos. La selección de piezas y el desarrollo del proyecto se completarán con el material que se incorpore.",
+      "disciplines": [
+        "performance",
+        "produccion"
+      ],
+      "roles": [
+        "Actuación",
+        "Creación de contenidos"
+      ],
+      "pendingMaterial": true
+    },
+    {
+      "id": "festival-hey",
+      "title": "Festival HEY!",
+      "kind": "Festival · Proyecto cultural",
+      "excerpt": "Trabajo realizado para el Festival HEY!. Ficha preparada para incorporar las piezas y precisar la participación.",
+      "description": "Ficha provisional para reunir el trabajo realizado para el Festival HEY!. Los materiales, el alcance del trabajo y los créditos específicos se completarán con las piezas originales.",
+      "disciplines": [
+        "produccion"
+      ],
+      "roles": [],
+      "pendingMaterial": true
+    },
+    {
+      "id": "festival-graba",
+      "title": "Festival GRABA",
+      "kind": "Festival · Cine y audiovisual",
+      "excerpt": "Trabajo realizado para el Festival GRABA. Ficha preparada para incorporar las piezas y precisar la participación.",
+      "description": "Ficha provisional para reunir el trabajo realizado para el Festival GRABA. Los materiales, el alcance del trabajo y los créditos específicos se completarán con las piezas originales.",
+      "disciplines": [
+        "produccion"
+      ],
+      "roles": [],
+      "pendingMaterial": true
     }
   ]
 }
