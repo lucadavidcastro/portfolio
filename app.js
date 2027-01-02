@@ -223,7 +223,8 @@ function renderMediaItem(source) {
   const type = item.type || inferMediaType(item.url || item.external_url);
   const title = escapeHtml(item.title || item.caption || "Material del proyecto");
   const url = getSafeMediaUrl(item.url || item.external_url);
-  const credits = Array.isArray(item.credits) ? item.credits.filter((credit) => typeof credit === "string" && credit.trim()) : (typeof item.credits === "string" && item.credits.trim() ? [item.credits] : []);
+  const creditValues = Array.isArray(item.credits) ? item.credits : (typeof item.credits === "string" ? [item.credits] : []);
+  const credits = creditValues.map((credit) => typeof credit === "string" ? credit.trim() : (credit?.credit || credit?.role || credit?.label || "")).filter(Boolean);
   const creditMarkup = credits.length ? `<div class="content-item-credit" aria-label="Mi participación en esta pieza"><span class="content-item-credit-label">MI APORTE</span><div class="content-item-credit-tags">${credits.map((credit) => `<span>${escapeHtml(credit)}</span>`).join("")}</div></div>` : "";
   const caption = item.caption ? `<figcaption>${escapeHtml(item.caption)}</figcaption>` : "";
 
