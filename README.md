@@ -153,3 +153,36 @@ El sitio no requiere instalación, compilación ni dependencias de servidor. Git
 ## Criterio editorial
 
 No agregar cargos, créditos, métricas, fechas ni resultados que no estén verificados. Diferenciar siempre la contribución de Luca de la de otros colaboradores.
+
+## Organización del contenido dentro de cada proyecto
+
+Para proyectos con muchas piezas (por ejemplo, un festival), usa `content_sections` en lugar de cargar todo en una lista plana:
+
+- `context`: párrafo breve que explica qué es el festival, productora o proyecto.
+- `content_sections`: categorías internas, cada una con `title`, `description` y `items`.
+- `items`: cada pieza puede tener `type`, `url` o `external_url`, título, epígrafe y `credits`.
+- `credits`: etiquetas específicas del aporte en esa pieza, por ejemplo `Edición`, `Cámara`, `Dirección`, `Actuación`, `Diseño`, `Producción` o `Sonido`.
+
+La descripción de la categoría explica el conjunto de piezas; `credits` identifica únicamente la participación en el contenido seleccionado. Usa varias etiquetas cuando corresponda. Conserva `roles` para describir la participación general en el proyecto.
+
+Ejemplo:
+
+```json
+{
+  "context": "Breve presentación del festival y su enfoque.",
+  "content_sections": [
+    {
+      "title": "Registro audiovisual",
+      "description": "Piezas que documentan las actividades y presentaciones del festival.",
+      "items": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=ID_DEL_VIDEO",
+          "title": "Registro de una actividad",
+          "credits": ["Cámara", "Edición"]
+        }
+      ]
+    }
+  ]
+}
+```
