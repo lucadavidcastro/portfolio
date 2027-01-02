@@ -44,6 +44,7 @@ collections:
               - { label: Material pendiente de actualizar, name: pendingMaterial, widget: boolean, required: false, default: false }
               - { label: Texto breve, name: excerpt, widget: text }
               - { label: Descripción completa, name: description, widget: text }
+              - { label: Contexto del proyecto, name: context, widget: text, required: false, hint: "Qué es el festival, institución, productora o proyecto. Un párrafo breve." }
               - label: Disciplinas relacionadas
                 name: disciplines
                 widget: list
@@ -54,6 +55,56 @@ collections:
                 widget: list
                 required: false
                 field: { label: Rol, name: role, widget: string }
+              - label: Secciones de contenido
+                name: content_sections
+                widget: list
+                required: false
+                summary: "{{fields.title}}"
+                hint: "Agrupa piezas por grandes categorías. Cada grupo puede tener un título y un contexto breve."
+                fields:
+                  - { label: Nombre de la categoría, name: title, widget: string }
+                  - { label: Contexto de la categoría, name: description, widget: text, required: false }
+                  - label: Piezas
+                    name: items
+                    widget: list
+                    required: false
+                    summary: "{{fields.title}}"
+                    fields:
+                      - label: Tipo de contenido
+                        name: type
+                        widget: select
+                        options:
+                          - { label: Imagen, value: image }
+                          - { label: Video MP4, value: video }
+                          - { label: Audio, value: audio }
+                          - { label: YouTube, value: youtube }
+                          - { label: Vimeo, value: vimeo }
+                          - { label: SoundCloud, value: soundcloud }
+                          - { label: Instagram, value: instagram }
+                          - { label: Spotify, value: spotify }
+                          - { label: Google Drive, value: drive }
+                          - { label: TikTok, value: tiktok }
+                          - { label: Loom, value: loom }
+                          - { label: Instagram, value: instagram }
+                      - { label: Spotify, value: spotify }
+                      - { label: Google Drive, value: drive }
+                      - { label: TikTok, value: tiktok }
+                      - { label: Loom, value: loom }
+                      - { label: Inserción externa compatible, value: embed }
+                          - { label: Documento o enlace, value: file }
+                      - { label: Archivo, name: url, widget: file, required: false }
+                      - { label: URL externa, name: external_url, widget: string, required: false }
+                      - { label: Título de la pieza, name: title, widget: string, required: false }
+                      - { label: Epígrafe o descripción, name: caption, widget: string, required: false }
+                      - label: Mi aporte en esta pieza
+                        name: credits
+                        widget: list
+                        required: false
+                        field: { label: Rol realizado, name: credit, widget: string }
+                      - { label: Texto alternativo, name: alt, widget: string, required: false }
+                      - { label: Poster del video, name: poster, widget: image, required: false }
+                      - { label: Formato del documento, name: format, widget: string, required: false }
+
               - label: Material multimedia
                 name: media
                 widget: list
