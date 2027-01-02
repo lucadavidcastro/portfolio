@@ -328,10 +328,10 @@ function openProject(projectId) {
       </div>
     </div>
   `;
-  processInstagramEmbeds();
   if (typeof dialog.showModal === "function") dialog.showModal();
   else dialog.setAttribute("open", "");
   document.body.classList.add("dialog-open");
+  requestAnimationFrame(processInstagramEmbeds);
 }
 function closeProject() {
   if (typeof dialog.close === "function" && dialog.open) dialog.close();
