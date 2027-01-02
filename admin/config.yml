@@ -124,6 +124,11 @@ collections:
                   - { label: Título, name: title, widget: string, required: false }
                   - { label: Texto alternativo, name: alt, widget: string, required: false }
                   - { label: Epígrafe, name: caption, widget: string, required: false }
+                  - label: Mi aporte en esta pieza
+                    name: credits
+                    widget: list
+                    required: false
+                    field: { label: Rol realizado, name: credit, widget: string }
                   - { label: Imagen de poster para video, name: poster, widget: image, required: false }
                   - { label: Formato del documento, name: format, widget: string, required: false, hint: "Ejemplo: PDF, WAV, ZIP." }
               - label: Enlaces externos
