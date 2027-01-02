@@ -85,12 +85,7 @@ collections:
                           - { label: Google Drive, value: drive }
                           - { label: TikTok, value: tiktok }
                           - { label: Loom, value: loom }
-                          - { label: Instagram, value: instagram }
-                      - { label: Spotify, value: spotify }
-                      - { label: Google Drive, value: drive }
-                      - { label: TikTok, value: tiktok }
-                      - { label: Loom, value: loom }
-                      - { label: Inserción externa compatible, value: embed }
+                          - { label: Inserción externa compatible, value: embed }
                           - { label: Documento o enlace, value: file }
                       - { label: Archivo, name: url, widget: file, required: false }
                       - { label: URL externa, name: external_url, widget: string, required: false }
