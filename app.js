@@ -130,6 +130,7 @@ function inferMediaType(value) {
     if (host === "vimeo.com" || host.endsWith(".vimeo.com")) return "vimeo";
     if (host === "soundcloud.com" || host.endsWith(".soundcloud.com")) return "soundcloud";
     if (host === "open.spotify.com") return "spotify";
+    if (host === "open.spotify.com") return "spotify";
     if ((host === "drive.google.com" || host === "docs.google.com") && /\/file\/d\/[^/]+/.test(path)) return "drive";
     if ((host === "loom.com" || host === "www.loom.com") && /\/share\//.test(path)) return "loom";
     if (host === "www.tiktok.com" && /\/video\/\d+/.test(path)) return "tiktok";
@@ -216,79 +217,64 @@ function getEmbedUrl(item) {
     return null;
   }
 }
-function renderProjectMedia(project) {
-  const items = Array.isArray(project.media) ? project.media : [];
-  if (!items.length) return "";
+function renderMediaItem(source) {
+  const item = typeof source === "string" ? { url: source } : source;
+  if (!item || typeof item !== "object") return "";
+  const type = item.type || inferMediaType(item.url || item.external_url);
+  const title = escapeHtml(item.title || item.caption || "Material del proyecto");
+  const url = getSafeMediaUrl(item.url || item.external_url);
+  const credits = Array.isArray(item.credits) ? item.credits.filter((credit) => typeof credit === "string" && credit.trim()) : (typeof item.credits === "string" && item.credits.trim() ? [item.credits] : []);
+  const creditMarkup = credits.length ? `<div class="content-item-credit" aria-label="Mi participación en esta pieza"><span class="content-item-credit-label">MI APORTE</span><div class="content-item-credit-tags">${credits.map((credit) => `<span>${escapeHtml(credit)}</span>`).join("")}</div></div>` : "";
+  const caption = item.caption ? `<figcaption>${escapeHtml(item.caption)}</figcaption>` : "";
 
-  const rendered = items.map((source) => {
-    const item = typeof source === "string" ? { url: source } : source;
-    const type = item.type || inferMediaType(item.url || item.external_url);
-    const title = escapeHtml(item.title || item.caption || "Material del proyecto");
-    const caption = item.caption ? `<figcaption>${escapeHtml(item.caption)}</figcaption>` : "";
-    const url = getSafeMediaUrl(item.url || item.external_url);
+  if (type === "instagram" && url) {
+    return `<figure class="dialog-media-item dialog-instagram">${creditMarkup}<blockquote class="instagram-media" data-instgrm-permalink="${escapeHtml(url)}" data-instgrm-version="14"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Ver publicación en Instagram</a></blockquote>${caption}</figure>`;
+  }
 
-    if (type === "instagram" && url) {
-      return `<figure class="dialog-media-item dialog-instagram"><blockquote class="instagram-media" data-instgrm-permalink="${escapeHtml(url)}" data-instgrm-version="14"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Ver publicación en Instagram</a></blockquote>${caption}</figure>`;
-    }
-
-    if (["embed", "youtube", "vimeo", "soundcloud", "spotify", "drive", "loom", "tiktok"].includes(type)) {
-      const embedUrl = getEmbedUrl({...item, type});
-      if (!embedUrl) return "";
-      return `<figure class="dialog-media-item dialog-embed">
-        <iframe src="${escapeHtml(embedUrl)}" title="${title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        ${caption}
-      </figure>`;
-    }
-
-    if (!url) return "";
-
-    if (type === "video") {
-      const poster = getSafeMediaUrl(item.poster);
-      return `<figure class="dialog-media-item">
-        <video controls playsinline preload="metadata" ${poster ? `poster="${escapeHtml(poster)}"` : ""}>
-          <source src="${escapeHtml(url)}">
-          Tu navegador no puede reproducir este video.
-        </video>
-        ${caption}
-      </figure>`;
-    }
-
-    if (type === "audio") {
-      return `<figure class="dialog-media-item dialog-audio">
-        <div class="dialog-audio-title">${title}</div>
-        <audio controls preload="none" src="${escapeHtml(url)}">Tu navegador no puede reproducir este audio.</audio>
-        ${caption}
-      </figure>`;
-    }
-
-    if (type === "file") {
-      return `<div class="dialog-file">
-        <span class="dialog-file-label">ARCHIVO / ${escapeHtml(item.format || "DOCUMENTO")}</span>
-        <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${title} <span aria-hidden="true">↗</span></a>
-        ${caption}
-      </div>`;
-    }
-
-    if (type === "image") {
-      return `<figure class="dialog-media-item">
-        <img src="${escapeHtml(url)}" alt="${escapeHtml(item.alt || item.caption || title)}" loading="lazy" decoding="async">
-        ${caption}
-      </figure>`;
-    }
-
-    if (type === "link" && url) {
-      return `<div class="dialog-file"><span class="dialog-file-label">ENLACE EXTERNO</span><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${title} ↗</a>${caption}</div>`;
-    }
-
-    return "";
-  }).filter(Boolean).join("");
-
-  return rendered ? `<section class="dialog-media-section" aria-label="Material multimedia">
-    <h3 class="dialog-media-heading">Material del proyecto</h3>
-    <div class="dialog-media-grid">${rendered}</div>
-  </section>` : "";
+  if (["embed", "youtube", "vimeo", "soundcloud", "spotify", "drive", "loom", "tiktok"].includes(type)) {
+    const embedUrl = getEmbedUrl({...item, type});
+    if (!embedUrl) return "";
+    return `<figure class="dialog-media-item dialog-embed">${creditMarkup}<iframe src="${escapeHtml(embedUrl)}" title="${title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>${caption}</figure>`;
+  }
+  if (!url) return "";
+  if (type === "video") {
+    const poster = getSafeMediaUrl(item.poster);
+    return `<figure class="dialog-media-item">${creditMarkup}<video controls playsinline preload="metadata" ${poster ? `poster="${escapeHtml(poster)}"` : ""}><source src="${escapeHtml(url)}">Tu navegador no puede reproducir este video.</video>${caption}</figure>`;
+  }
+  if (type === "audio") {
+    return `<figure class="dialog-media-item dialog-audio">${creditMarkup}<div class="dialog-audio-title">${title}</div><audio controls preload="none" src="${escapeHtml(url)}">Tu navegador no puede reproducir este audio.</audio>${caption}</figure>`;
+  }
+  if (type === "file") {
+    return `<figure class="dialog-file">${creditMarkup}<span class="dialog-file-label">ARCHIVO / ${escapeHtml(item.format || "DOCUMENTO")}</span><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${title} <span aria-hidden="true">↗</span></a>${caption}</figure>`;
+  }
+  if (type === "image") {
+    return `<figure class="dialog-media-item">${creditMarkup}<img src="${escapeHtml(url)}" alt="${escapeHtml(item.alt || item.caption || title)}" loading="lazy" decoding="async">${caption}</figure>`;
+  }
+  if (type === "link" && url) {
+    return `<figure class="dialog-file">${creditMarkup}<span class="dialog-file-label">ENLACE EXTERNO</span><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${title} ↗</a>${caption}</figure>`;
+  }
+  return "";
 }
 
+function renderMediaItems(items) {
+  if (!Array.isArray(items) || !items.length) return "";
+  return items.map(renderMediaItem).filter(Boolean).join("");
+}
+
+function renderProjectMedia(project) {
+  const sections = Array.isArray(project.content_sections) ? project.content_sections : [];
+  const legacyItems = Array.isArray(project.media) ? project.media : [];
+  const sectionMarkup = sections.map((section) => {
+    const content = renderMediaItems(section.items);
+    if (!content) return "";
+    const title = escapeHtml(section.title || "Otros contenidos");
+    const description = section.description ? `<p class="dialog-content-group-description">${escapeHtml(section.description)}</p>` : "";
+    return `<section class="dialog-content-group"><header class="dialog-content-group-heading"><h4>${title}</h4>${description}</header><div class="dialog-media-grid">${content}</div></section>`;
+  }).filter(Boolean).join("");
+  const legacyMarkup = renderMediaItems(legacyItems);
+  if (!sectionMarkup && !legacyMarkup) return "";
+  return `<section class="dialog-media-section" aria-label="Contenidos del proyecto"><h3 class="dialog-media-heading">Contenidos</h3>${sectionMarkup}${legacyMarkup ? `<section class="dialog-content-group dialog-content-group-uncategorized"><header class="dialog-content-group-heading"><h4>Material complementario</h4></header><div class="dialog-media-grid">${legacyMarkup}</div></section>` : ""}</section>`;
+}
 function processInstagramEmbeds() {
   const embeds = dialogContent.querySelectorAll(".instagram-media");
   if (!embeds.length) return;
@@ -326,13 +312,14 @@ function openProject(projectId) {
 
   dialogContent.innerHTML = `
     ${(project.image_external_url || project.image) ? `<img class="dialog-hero" src="${escapeHtml(project.image_external_url || project.image)}" alt="${escapeHtml(project.imageAlt || project.title)}">` : `<div class="dialog-placeholder"><span>MATERIAL EN ACTUALIZACIÓN</span><strong>${escapeHtml(project.title)}</strong></div>`}
-    <p class="dialog-eyebrow">${escapeHtml(project.kind)} · ${escapeHtml(disciplineNames.join(" / "))}</p>
+    <p class="dialog-eyebrow">${escapeHtml(project.kind)}${disciplineNames.length ? ` · ${escapeHtml(disciplineNames.join(" / "))}` : ""}</p>
     <h2 class="dialog-title" id="dialog-title">${escapeHtml(project.title)}</h2>
-    <p class="dialog-description">${escapeHtml(project.description)}</p>
+    ${project.context ? `<section class="dialog-project-context"><span>EL PROYECTO</span><p>${escapeHtml(project.context)}</p></section>` : ""}
+    ${project.description ? `<section class="dialog-project-description"><span>MI TRABAJO</span><p>${escapeHtml(project.description)}</p></section>` : ""}
     ${renderProjectMedia(project)}
     <div class="dialog-details">
       <div>
-        <h3>Mi participación</h3>
+        <h3>Participación general</h3>
         <ul class="dialog-role-list">${(project.roles || []).length ? project.roles.map((role) => `<li>${escapeHtml(role)}</li>`).join("") : "<li>La participación y los créditos específicos se completarán al incorporar el material.</li>"}</ul>
       </div>
       <div>
